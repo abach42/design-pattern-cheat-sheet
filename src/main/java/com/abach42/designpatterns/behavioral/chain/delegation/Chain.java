@@ -5,26 +5,19 @@ import java.util.List;
 
 public class Chain {
 
-    private final List<Handable> handlers = new ArrayList<>();
+    private final List<Handler> handlers = new ArrayList<>();
 
-    public record Member(String name, int age) {
-
-    }
-
-    public static class MemberList extends ArrayList<Member> {
-
-    }
-
-    public Chain add(Handable handler) {
+    public Chain add(Handler handler) {
         handlers.add(handler);
         return this;
     }
 
-    public MemberList process(MemberList memberList) {
-        for (Handable handler : handlers) {
-            memberList = handler.handle(memberList);
+    public List<Member> process(List<Member> members) {
+        List<Member> result = members;
+        for (Handler handler : handlers) {
+            result = handler.handle(result);
         }
 
-        return memberList;
+        return result;
     }
 }

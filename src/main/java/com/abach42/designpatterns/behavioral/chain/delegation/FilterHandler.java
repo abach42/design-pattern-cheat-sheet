@@ -1,24 +1,19 @@
 package com.abach42.designpatterns.behavioral.chain.delegation;
 
-import java.util.function.Predicate;
+import java.util.List;
 
-public class FilterHandler implements Handable {
+public class FilterHandler implements Handler {
 
-    private int minAge = 40;
+    private final int minAge;
 
     public FilterHandler(int minAge) {
         this.minAge = minAge;
     }
 
     @Override
-    public Chain.MemberList handle(Chain.MemberList memberList) {
-        if (memberList.isEmpty()) {
-            return memberList;
-        }
-
-        Predicate<Chain.Member> filteredMember = member -> member.age() < minAge;
-        memberList.removeIf(filteredMember);
-
-        return memberList;
+    public List<Member> handle(List<Member> members) {
+        return members.stream()
+                .filter(member -> member.age() >= minAge)
+                .toList();
     }
 }

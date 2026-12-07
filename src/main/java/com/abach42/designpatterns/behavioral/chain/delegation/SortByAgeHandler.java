@@ -1,18 +1,14 @@
 package com.abach42.designpatterns.behavioral.chain.delegation;
 
-import java.util.Collections;
 import java.util.Comparator;
+import java.util.List;
 
-public class SortByAgeHandler implements Handable {
+public class SortByAgeHandler implements Handler {
 
     @Override
-    public Chain.MemberList handle(Chain.MemberList memberList) {
-        if (memberList.isEmpty()) {
-            return memberList;
-        }
-
-        memberList.sort(Comparator.comparingInt(Chain.Member::age));
-
-        return memberList;
+    public List<Member> handle(List<Member> members) {
+        return members.stream()
+                .sorted(Comparator.comparingInt(Member::age))
+                .toList();
     }
 }

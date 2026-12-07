@@ -411,38 +411,40 @@ Behavioral patterns describe how objects communicate and how responsibilities ar
 
 #### Chain of Responsibility client code example
 
-```java
-AbstractHandler.MemberList list = new AbstractHandler.MemberList();
-list.add(new AbstractHandler.Member("John", 50));
-list.add(new AbstractHandler.Member("Doe", 62));
-list.add(new AbstractHandler.Member("Marilyn", 32));
+Each handler either answers the request or passes it to the next one. A request can reach the end of the chain unhandled.
 
-AbstractHandler.initializeChain(
-    new FilterHandler(list, 30), 
-    new SortByAgeHandler(list)
-).handle();
-``` 
+```java
+AbstractHandler chain = AbstractHandler.initializeChain(
+    new JuniorHandler(),
+    new AdultHandler(),
+    new SeniorHandler()
+);
+
+chain.handle(new Member("Tom", 12));  // "junior"
+chain.handle(new Member("John", 50)); // "adult"
+chain.handle(new Member("Doe", 70));  // "senior"
+```
 
 #### Variant 1: Simple Chain of Responsibility
 
-This example works without a data context, and handlers do not decide whether to process or pass the request.
+This example works without a request, and handlers do not decide whether to process or pass on: every handler runs.
 
 :bulb: [Simple Chain of Responsibility Java source code](src/main/java/com/abach42/designpatterns/behavioral/chain/simple/)
 
-:pill: [Simple Chain of Responsibility JUnit test](src/test/java/com/abach42/designpatterns/functional/chain/simple/behavioral/SimpleChainTest.java)
+:pill: [Simple Chain of Responsibility JUnit test](src/test/java/com/abach42/designpatterns/behavioral/chain/simple/SimpleChainTest.java)
 
 ##### Client code example
 
 ```java
-AbstractHandler firstHandler = new FirstHandler();
-AbstractHandler secondHandler = new SecondHandler();
+AbstractHandler firstHandler = new FirstHandler(System.out::println);
+AbstractHandler secondHandler = new SecondHandler(System.out::println);
 firstHandler.setNext(secondHandler);
 firstHandler.handle();
 ```
 
 #### Variant 2: Chain of Responsibility with delegated handling
 
-Here the data context is passed through the process. Handlers don't care about calling the next handler or building the chain; the handling is steered from outside of the handle method.
+Here the data is passed through every handler, like a pipeline. Handlers don't call the next handler or build the chain; the `Chain` steers the handling from outside.
 
 :bulb: [Delegating Chain of Responsibility Java source code](src/main/java/com/abach42/designpatterns/behavioral/chain/delegation/)
 
@@ -451,23 +453,16 @@ Here the data context is passed through the process. Handlers don't care about c
 ##### Client code example
 
 ```java
-Chain.MemberList list = new Chain.MemberList();
-list.add(new Chain.Member("John", 50));
-list.add(new Chain.Member("Doe", 62));
-list.add(new Chain.Member("Marilyn", 32));
+List<Member> members = List.of(
+    new Member("John", 50),
+    new Member("Doe", 62),
+    new Member("Marilyn", 32)
+);
 
-new Chain()
+List<Member> result = new Chain()
     .add(new FilterHandler(40))
     .add(new SortByAgeHandler())
-    .process(list);
-```
-
-> Handling guard can vary in complexity...
-
-```java
-if (memberList.isEmpty()) {
-    return memberList;
-}
+    .process(members); // [John 50, Doe 62]
 ```
 
 ### Command Pattern in Java

@@ -1,10 +1,16 @@
 package com.abach42.designpatterns.behavioral.chain.simple;
 
+import java.util.function.Consumer;
+
 public class SecondHandler extends AbstractHandler {
+
+    public SecondHandler(Consumer<String> output) {
+        super(output);
+    }
 
     @Override
     public void handle() {
-        System.out.println("second handler");
+        output.accept("second handler");
         handleNext();
     }
 }

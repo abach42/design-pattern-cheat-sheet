@@ -1,58 +1,44 @@
 package com.abach42.designpatterns.behavioral.chain.delegation;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
 
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-public class DelegationChainTest {
+class DelegationChainTest {
+
+    private final List<Member> members = List.of(
+            new Member("John", 50),
+            new Member("Doe", 62),
+            new Member("Marilyn", 32)
+    );
 
     @Test
-    @DisplayName("chain not handles if emtpy")
-    public void testChainNotHandlesIfEmpty() {
-        Chain.MemberList list = new Chain.MemberList();
-        Handable handlerMock = mock(Handable.class);
-        verify(handlerMock, times(0)).handle(list);
-
-        new Chain()
+    @DisplayName("chain sorts members")
+    void chainSortsMembers() {
+        List<Member> result = new Chain()
                 .add(new SortByAgeHandler())
-                .process(list);
+                .process(members);
 
-        assertTrue(list.isEmpty());
+        assertEquals(List.of(
+                new Member("Marilyn", 32),
+                new Member("John", 50),
+                new Member("Doe", 62)
+        ), result);
     }
 
     @Test
-    @DisplayName("chain sorts data")
-    public void testChainSortsData() {
-        Chain.MemberList list = new Chain.MemberList();
-        list.add(new Chain.Member("John", 50));
-        list.add(new Chain.Member("Doe", 62));
-        list.add(new Chain.Member("Marilyn", 32));
-
-        new Chain()
-                .add(new SortByAgeHandler())
-                .process(list);
-
-        assertEquals(new Chain.Member("Marilyn", 32), list.getFirst());
-    }
-
-    @Test
-    @DisplayName("chain filtere data")
-    public void testChainFiltersData() {
-        Chain.MemberList list = new Chain.MemberList();
-        list.add(new Chain.Member("John", 50));
-        list.add(new Chain.Member("Doe", 62));
-        list.add(new Chain.Member("Marilyn", 32));
-
-        new Chain()
+    @DisplayName("chain filters and then sorts members")
+    void chainFiltersAndSortsMembers() {
+        List<Member> result = new Chain()
                 .add(new FilterHandler(40))
-                .process(list);
+                .add(new SortByAgeHandler())
+                .process(members);
 
-        assertFalse(list.contains(new Chain.Member("Marilyn", 32)));
+        assertEquals(List.of(
+                new Member("John", 50),
+                new Member("Doe", 62)
+        ), result);
     }
 }

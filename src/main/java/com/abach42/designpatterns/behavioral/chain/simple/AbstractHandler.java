@@ -1,8 +1,15 @@
 package com.abach42.designpatterns.behavioral.chain.simple;
 
+import java.util.function.Consumer;
+
 public abstract class AbstractHandler {
 
-    protected AbstractHandler next;
+    protected final Consumer<String> output;
+    private AbstractHandler next;
+
+    protected AbstractHandler(Consumer<String> output) {
+        this.output = output;
+    }
 
     public void setNext(AbstractHandler next) {
         this.next = next;
@@ -11,8 +18,8 @@ public abstract class AbstractHandler {
     public abstract void handle();
 
     protected void handleNext() {
-        if (null != this.next) {
-            this.next.handle();
+        if (next != null) {
+            next.handle();
         }
     }
 }
