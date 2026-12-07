@@ -572,8 +572,9 @@ while (iterator.hasNext()) {
 
 ### Mediator Pattern in Java
 
-:pencil2: The Mediator pattern is a behavioral design pattern that allows objects to communicate with each other without needing to know each other's implementation.
-When a 'colleague' sends a message through the mediator, the mediator distributes the message to all other 'colleagues' except the sender. This bidirectional communication demonstrates the Mediator pattern's central idea: decoupling the objects communicating with each other by introducing a mediator object. Instead of directly interacting with each other, objects communicate through the mediator, which encapsulates the communication logic and facilitates indirect communication between them.
+:pencil2: The Mediator pattern lets objects work together without knowing each other. Each 'colleague' only tells the mediator that it changed. The concrete mediator holds the rules of the interaction and decides which other colleagues react, and how.
+
+In this example an order dialog coordinates a terms checkbox, an order button and a status label: checking the terms enables the button, clicking the button places the order. None of the three knows the others.
 
 **Use when:** many objects talk to each other and the dependencies become a tangled web.
 **Avoid when:** only two objects interact – the mediator just adds indirection.
@@ -584,20 +585,17 @@ When a 'colleague' sends a message through the mediator, the mediator distribute
 
 #### Mediator client code example
 
-```java       
-Mediator mediator = new Mediator();
+```java
+OrderDialog dialog = new OrderDialog();
+dialog.orderButton().isEnabled();     // false
+dialog.statusLabel().getText();       // "accept the terms first"
 
-ConcreteGermanColleague germanColleague = new ConcreteGermanColleague(mediator);
-ConcretePolishColleague polishColleague = new ConcretePolishColleague(mediator);
+dialog.termsCheckbox().setChecked(true);
+dialog.orderButton().isEnabled();     // true
+dialog.statusLabel().getText();       // "ready to order"
 
-mediator.addColleague(germanColleague);
-mediator.addColleague(polishColleague);
-
-germanColleague.send("Schönes Wetter!");
-polishColleague.send("ładna pogoda!");
-
-polishColleague.getLastReceivedMessage(); // "Witaj świecie: Schönes Wetter!"
-germanColleague.getLastReceivedMessage(); // "Hallo Welt: ładna pogoda!"
+dialog.orderButton().click();
+dialog.statusLabel().getText();       // "order placed"
 ```
 
 ### Memento Pattern in Java

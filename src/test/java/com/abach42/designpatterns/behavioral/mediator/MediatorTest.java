@@ -1,27 +1,27 @@
 package com.abach42.designpatterns.behavioral.mediator;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-public class MediatorTest {
+class MediatorTest {
 
     @Test
-    @DisplayName("Mediator should send messages to all and receive it")
-    public void testMediator() {
-        Mediator mediator = new Mediator();
+    @DisplayName("the dialog coordinates checkbox, button and label")
+    void dialogCoordinatesColleagues() {
+        OrderDialog dialog = new OrderDialog();
+        assertFalse(dialog.orderButton().isEnabled());
+        assertEquals("accept the terms first", dialog.statusLabel().getText());
 
-        ConcreteGermanColleague germanColleague = new ConcreteGermanColleague(mediator);
-        ConcretePolishColleague polishColleague = new ConcretePolishColleague(mediator);
+        dialog.termsCheckbox().setChecked(true);
+        assertTrue(dialog.orderButton().isEnabled());
+        assertEquals("ready to order", dialog.statusLabel().getText());
 
-        mediator.addColleague(germanColleague);
-        mediator.addColleague(polishColleague);
-
-        germanColleague.send("Schönes Wetter!");
-        polishColleague.send("ładna pogoda!");
-
-        assertEquals("Witaj świecie: Schönes Wetter!", polishColleague.getLastReceivedMessage());
-        assertEquals("Hallo Welt: ładna pogoda!", germanColleague.getLastReceivedMessage());
+        dialog.orderButton().click();
+        assertFalse(dialog.orderButton().isEnabled());
+        assertEquals("order placed", dialog.statusLabel().getText());
     }
 }
