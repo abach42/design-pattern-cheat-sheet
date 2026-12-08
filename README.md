@@ -293,6 +293,8 @@ folder1.addComponent(file1);
 folder1.addComponent(file2);
 
 folder2.addComponent(folder1);
+
+folder2.getSizeKb(); // 320, the same call works on a single file
 ```
 
 ### Decorator Pattern in Java

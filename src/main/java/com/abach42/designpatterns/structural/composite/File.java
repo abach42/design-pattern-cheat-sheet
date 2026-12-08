@@ -1,18 +1,23 @@
 package com.abach42.designpatterns.structural.composite;
 
-// Leaf Class
+// "Leaf"
 public class File implements FileSystemComponent {
 
     private final String name;
-    private final int size;
+    private final int sizeKb;
 
-    public File(String name, int size) {
+    public File(String name, int sizeKb) {
         this.name = name;
-        this.size = size;
+        this.sizeKb = sizeKb;
     }
 
     @Override
-    public String showDetails() {
-        return " File: " + name + " (Size: " + size + " KB)";
+    public int getSizeKb() {
+        return sizeKb;
+    }
+
+    @Override
+    public String showDetails(String indent) {
+        return indent + "File: " + name + " (" + sizeKb + " KB)\n";
     }
 }

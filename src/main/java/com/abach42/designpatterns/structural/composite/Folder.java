@@ -3,8 +3,10 @@ package com.abach42.designpatterns.structural.composite;
 import java.util.ArrayList;
 import java.util.List;
 
-// Composite Class
+// "Composite": delegates to its children, whether they are files or folders
 public class Folder implements FileSystemComponent {
+
+    private static final String INDENT = "  ";
 
     private final String name;
     private final List<FileSystemComponent> components = new ArrayList<>();
@@ -22,12 +24,16 @@ public class Folder implements FileSystemComponent {
     }
 
     @Override
-    public String showDetails() {
-        StringBuilder details = new StringBuilder();
-        details.append("Folder: ").append(name).append("\n");
-        for (FileSystemComponent component : components) {
-            details.append("  ").append(component.showDetails()).append("\n");
-        }
+    public int getSizeKb() {
+        return components.stream()
+                .mapToInt(FileSystemComponent::getSizeKb)
+                .sum();
+    }
+
+    @Override
+    public String showDetails(String indent) {
+        StringBuilder details = new StringBuilder(indent + "Folder: " + name + "\n");
+        components.forEach(component -> details.append(component.showDetails(indent + INDENT)));
         return details.toString();
     }
 }
