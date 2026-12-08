@@ -2,10 +2,12 @@ package com.abach42.designpatterns.creational.factorymethod;
 
 import java.awt.Point;
 
-public class CircleCreator implements Creator {
+public class CircleCreator extends Creator {
+
+    private static final int RADIUS = 20;
 
     @Override
-    public Product createProduct(Point position) {
-        return new CircleProduct(position, 20);
+    protected Product createProduct(Point center) {
+        return new CircleProduct(center, RADIUS);
     }
 }

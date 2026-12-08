@@ -89,7 +89,7 @@ While the Singleton pattern can be useful in certain situations, it's also often
 
 ### Factory Method Pattern in Java
 
-:pencil2: The Factory Method is a creational pattern that defines a method for creating an object. Which type is instantiated is decided by the concrete class that implements this method.
+:pencil2: The Factory Method is a creational pattern that defines a method for creating an object. Which type is instantiated is decided by the concrete class that implements this method. The creator has an operation that uses the factory method without knowing the concrete product.
 
 **Use when:** a class can't anticipate which concrete type it must create, and subclasses should decide.
 **Avoid when:** there is only one product type – a constructor or static factory method is enough.
@@ -101,14 +101,27 @@ While the Singleton pattern can be useful in certain situations, it's also often
 #### Factory Method client code example
 
 ```java
+List<Point> centers = List.of(new Point(0, 0), new Point(100, 0));
+
 Creator creator = new CircleCreator();
-Product product = creator.createProduct(new Point(100, 100));
-Shape shape = product.getShape();
+List<Shape> circles = creator.drawAt(centers);
 ```
 ```java
 Creator creator = new SquareCreator();
-Product product = creator.createProduct(new Point(100, 100));
-Shape shape =  product.getShape();
+List<Shape> squares = creator.drawAt(centers);
+```
+```java
+public abstract class Creator {
+
+    public List<Shape> drawAt(List<Point> centers) {
+        return centers.stream()
+                .map(this::createProduct)
+                .map(Product::getShape)
+                .toList();
+    }
+
+    protected abstract Product createProduct(Point center);
+}
 ```
 
 ### Abstract Factory Pattern in Java

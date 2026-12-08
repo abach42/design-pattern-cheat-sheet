@@ -10,7 +10,6 @@ public class CircleProduct implements Product {
     private final int radius;
 
     public CircleProduct(Point center, int radius) {
-        super();
         this.center = center;
         this.radius = radius;
     }

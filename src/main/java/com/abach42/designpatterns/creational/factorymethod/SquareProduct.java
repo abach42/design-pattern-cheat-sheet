@@ -6,17 +6,16 @@ import java.awt.Shape;
 
 public class SquareProduct implements Product {
 
-    private final Point topLeft;
+    private final Point center;
     private final int side;
 
-    public SquareProduct(Point topLeft, int side) {
-        super();
-        this.topLeft = topLeft;
+    public SquareProduct(Point center, int side) {
+        this.center = center;
         this.side = side;
     }
 
     @Override
     public Shape getShape() {
-        return new Rectangle(topLeft.x, topLeft.y, side, side);
+        return new Rectangle(center.x - side / 2, center.y - side / 2, side, side);
     }
 }
