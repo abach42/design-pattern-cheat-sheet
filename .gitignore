@@ -23,8 +23,10 @@
 hs_err_pid*
 replay_pid*
 
-target/*
-!target/calculator*.jar
+target/
+.settings/
+.project
+.classpath
 
 *.vscode
 *.idea
