@@ -40,6 +40,10 @@ Creational patterns abstract the instantiation process: they decide how, when an
 **Use when:** exactly one shared instance is required, e.g. a configuration registry or a hardware access point.
 **Avoid when:** you only want a convenient global variable – prefer dependency injection.
 
+:bulb: [Singleton Java source code](src/main/java/com/abach42/designpatterns/creational/singleton)
+
+:pill: [Singleton JUnit test](src/test/java/com/abach42/designpatterns/creational/singleton/SingletonTest.java)
+
 ```java
 public class Singleton {
     private static Singleton instance;
