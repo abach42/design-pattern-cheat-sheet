@@ -400,11 +400,13 @@ String result = unshared.operation("external context");
 
 #### Proxy client code example
 
-```java
-RealSubject real = new RealSubject();
-Proxy proxy = new Proxy(real);
+This example is a virtual proxy: it creates the expensive real subject on first use and reuses it afterwards. The client only knows the `Subject` interface.
 
-String result = proxy.getData();
+```java
+Subject subject = new Proxy(RealSubject::new); // nothing created yet
+
+subject.getData(); // creates the RealSubject, "real data"
+subject.getData(); // reuses it
 ```
 
 ## Behavioral Design Patterns in Java

@@ -1,20 +1,26 @@
 package com.abach42.designpatterns.structural.proxy;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.concurrent.atomic.AtomicInteger;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class ProxyTest {
 
     @Test
-    void testProxyDelegatesToRealSubject() {
-        RealSubject real = new RealSubject();
-        Proxy proxy = new Proxy(real);
+    @DisplayName("proxy creates the real subject on first use only")
+    void proxyCreatesRealSubjectLazily() {
+        AtomicInteger created = new AtomicInteger();
 
-        String result = proxy.getData();
+        Subject subject = new Proxy(() -> {
+            created.incrementAndGet();
+            return new RealSubject();
+        });
+        assertEquals(0, created.get());
 
-        assertEquals("real Values", result);
-        assertTrue(proxy.wasAccessed());
+        assertEquals("real data", subject.getData());
+        assertEquals("real data", subject.getData());
+        assertEquals(1, created.get());
     }
 }
