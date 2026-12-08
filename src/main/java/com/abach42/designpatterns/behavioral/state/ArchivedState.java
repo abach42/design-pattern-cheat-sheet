@@ -1,6 +1,6 @@
 package com.abach42.designpatterns.behavioral.state;
 
-public class ArchiveState implements State {
+public class ArchivedState implements State {
 
     @Override
     public void publish(Document context) {

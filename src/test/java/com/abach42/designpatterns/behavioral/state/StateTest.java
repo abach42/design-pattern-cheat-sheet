@@ -3,12 +3,14 @@ package com.abach42.designpatterns.behavioral.state;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-public class StateTest {
+class StateTest {
 
     @Test
-    void testValidTransitions() {
+    @DisplayName("a document goes from draft to published to archived")
+    void validTransitions() {
         Document document = new Document();
         assertEquals("Draft", document.getStateName());
 
@@ -20,7 +22,8 @@ public class StateTest {
     }
 
     @Test
-    void testInvalidTransitions() {
+    @DisplayName("each state rejects the transitions it does not allow")
+    void invalidTransitions() {
         Document document = new Document();
 
         assertThrows(IllegalStateException.class, document::archive);

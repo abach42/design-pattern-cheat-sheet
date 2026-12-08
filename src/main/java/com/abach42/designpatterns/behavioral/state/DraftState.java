@@ -9,7 +9,7 @@ public class DraftState implements State {
 
     @Override
     public void archive(Document context) {
-        throw new IllegalStateException("DraftState can't be archived directly");
+        throw new IllegalStateException("Draft documents cannot be archived directly.");
     }
 
     @Override
