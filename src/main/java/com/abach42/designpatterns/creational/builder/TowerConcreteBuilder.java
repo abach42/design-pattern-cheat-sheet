@@ -1,15 +1,14 @@
 package com.abach42.designpatterns.creational.builder;
 
-public class TowerConcreteBuilder extends Builder {
+public class TowerConcreteBuilder extends Builder<TowerProduct> {
 
     @Override
-    public Builder addCooler() {
-        this.cooler = Builder.CoolerType.LARGE;
-
-        return this;
+    protected CoolerType coolerType() {
+        return CoolerType.LARGE;
     }
 
-    public TowerProduct build() {
-        return new TowerProduct(cpu, ramSize, hardDiskSize, cooler.toString());
+    @Override
+    protected TowerProduct create(String cpu, int ramGb, int diskGb, CoolerType cooler) {
+        return new TowerProduct(cpu, ramGb, diskGb, cooler);
     }
 }

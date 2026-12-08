@@ -1,15 +1,14 @@
 package com.abach42.designpatterns.creational.builder;
 
-public class BareboneConcreteBuilder extends Builder {
+public class BareboneConcreteBuilder extends Builder<BareboneProduct> {
 
     @Override
-    public Builder addCooler() {
-        this.cooler = Builder.CoolerType.SMALL;
-
-        return this;
+    protected CoolerType coolerType() {
+        return CoolerType.SMALL;
     }
 
-    public BareboneProduct build() {
-        return new BareboneProduct(cpu, ramSize, hardDiskSize, cooler.toString());
+    @Override
+    protected BareboneProduct create(String cpu, int ramGb, int diskGb, CoolerType cooler) {
+        return new BareboneProduct(cpu, ramGb, diskGb, cooler);
     }
 }

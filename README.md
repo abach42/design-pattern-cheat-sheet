@@ -171,8 +171,7 @@ Director director = new Director();
 BareboneConcreteBuilder bareboneBuilder = new BareboneConcreteBuilder();
 director.constructBasicComputer(bareboneBuilder);
 BareboneProduct bareboneProduct = bareboneBuilder.build();
-
-System.out.println(bareboneProduct.toString());
+// BareboneProduct[cpu=Intel Core i3, ramGb=16, diskGb=500, cooler=SMALL]
 ```
 
 ### Prototype Pattern in Java

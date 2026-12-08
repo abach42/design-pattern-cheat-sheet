@@ -1,33 +1,42 @@
 package com.abach42.designpatterns.creational.builder;
 
-public abstract class Builder {
+import java.util.Objects;
 
-    protected enum CoolerType {
-        SMALL, LARGE
-    }
+public abstract class Builder<P> {
 
-    protected String cpu;
-    protected int ramSize;
-    protected int hardDiskSize;
-    protected CoolerType cooler;
+    private String cpu;
+    private int ramGb;
+    private int diskGb;
+    private CoolerType cooler;
 
-    public abstract Builder addCooler();
-
-    public Builder setCpu(String cpu) {
+    public Builder<P> withCpu(String cpu) {
         this.cpu = cpu;
-
         return this;
     }
 
-    public Builder setRamSize(int ramSize) {
-        this.ramSize = ramSize;
-
+    public Builder<P> withRamGb(int ramGb) {
+        this.ramGb = ramGb;
         return this;
     }
 
-    public Builder setHardDiskSize(int hardDiskSize) {
-        this.hardDiskSize = hardDiskSize;
-
+    public Builder<P> withDiskGb(int diskGb) {
+        this.diskGb = diskGb;
         return this;
     }
+
+    // each concrete builder knows which cooler fits its case
+    public Builder<P> addCooler() {
+        this.cooler = coolerType();
+        return this;
+    }
+
+    public P build() {
+        Objects.requireNonNull(cpu, "set a cpu before build()");
+        Objects.requireNonNull(cooler, "call addCooler() before build()");
+        return create(cpu, ramGb, diskGb, cooler);
+    }
+
+    protected abstract CoolerType coolerType();
+
+    protected abstract P create(String cpu, int ramGb, int diskGb, CoolerType cooler);
 }

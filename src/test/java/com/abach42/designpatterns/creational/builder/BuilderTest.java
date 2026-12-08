@@ -2,84 +2,46 @@ package com.abach42.designpatterns.creational.builder;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-public class BuilderTest {
+class BuilderTest {
 
-    private Director director;
+    private final Director director = new Director();
 
-    @BeforeEach
-    public void setUp() {
-        director = new Director();
+    @Test
+    @DisplayName("barebone builder builds basic computer")
+    void bareboneBuilderBuildsBasicComputer() {
+        BareboneConcreteBuilder builder = new BareboneConcreteBuilder();
+        director.constructBasicComputer(builder);
+
+        assertEquals(new BareboneProduct("Intel Core i3", 16, 500, CoolerType.SMALL), builder.build());
     }
 
     @Test
-    @DisplayName("Barebone builder builds basic computer")
-    public void testBareboneBuilderBasicComputer() {
-        BareboneConcreteBuilder bareboneBuilder = new BareboneConcreteBuilder();
-        director.constructBasicComputer(bareboneBuilder);
-        BareboneProduct bareboneProduct = bareboneBuilder.build();
+    @DisplayName("barebone builder builds gaming computer")
+    void bareboneBuilderBuildsGamingComputer() {
+        BareboneConcreteBuilder builder = new BareboneConcreteBuilder();
+        director.constructGamingComputer(builder);
 
-        String expectedProduct = "BareboneProduct[" +
-                "cpu=Intel Core i3" +
-                ",ramSize=" + 16 +
-                ",hardDiskSize=" + 500 +
-                ",cooler=SMALL" +
-                "]";
-
-        assertEquals(expectedProduct, bareboneProduct.toString());
+        assertEquals(new BareboneProduct("Intel Core i9", 64, 2000, CoolerType.SMALL), builder.build());
     }
 
     @Test
-    @DisplayName("Barebone builder builds gaming computer")
-    public void testBareboneBuilderGamingComputer() {
-        BareboneConcreteBuilder bareboneBuilder = new BareboneConcreteBuilder();
-        director.constructGamingComputer(bareboneBuilder);
-        BareboneProduct bareboneProduct = bareboneBuilder.build();
+    @DisplayName("tower builder builds basic computer")
+    void towerBuilderBuildsBasicComputer() {
+        TowerConcreteBuilder builder = new TowerConcreteBuilder();
+        director.constructBasicComputer(builder);
 
-        String expectedProduct = "BareboneProduct[" +
-                "cpu=Intel Core i9" +
-                ",ramSize=" + 64 +
-                ",hardDiskSize=" + 2000 +
-                ",cooler=SMALL" +
-                "]";
-
-        assertEquals(expectedProduct, bareboneProduct.toString());
+        assertEquals(new TowerProduct("Intel Core i3", 16, 500, CoolerType.LARGE), builder.build());
     }
 
     @Test
-    @DisplayName("Tower builder builds basic computer")
-    public void testTowerBuilderBasicComputer() {
-        TowerConcreteBuilder towerBuilder = new TowerConcreteBuilder();
-        director.constructBasicComputer(towerBuilder);
-        TowerProduct towerProduct = towerBuilder.build();
+    @DisplayName("tower builder builds gaming computer")
+    void towerBuilderBuildsGamingComputer() {
+        TowerConcreteBuilder builder = new TowerConcreteBuilder();
+        director.constructGamingComputer(builder);
 
-        String expectedProduct = "TowerProduct[" +
-                "cpu=Intel Core i3" +
-                ",ramSize=" + 16 +
-                ",hardDiskSize=" + 500 +
-                ",cooler=LARGE" +
-                "]";
-
-        assertEquals(expectedProduct, towerProduct.toString());
-    }
-
-    @Test
-    @DisplayName("Tower builder builds gaming computer")
-    public void testTowerBuilderGamingComputer() {
-        TowerConcreteBuilder towerBuilder = new TowerConcreteBuilder();
-        director.constructGamingComputer(towerBuilder);
-        TowerProduct towerProduct = towerBuilder.build();
-
-        String expectedProduct = "TowerProduct[" +
-                "cpu=Intel Core i9" +
-                ",ramSize=" + 64 +
-                ",hardDiskSize=" + 2000 +
-                ",cooler=LARGE" +
-                "]";
-
-        assertEquals(expectedProduct, towerProduct.toString());
+        assertEquals(new TowerProduct("Intel Core i9", 64, 2000, CoolerType.LARGE), builder.build());
     }
 }
