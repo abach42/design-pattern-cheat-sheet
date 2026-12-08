@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class TemplateMethodTest {
 
     @Test
-    @DisplayName("Should save users sorted by name, because the process hook is overridden")
+    @DisplayName("user processor overrides the hook and sorts by name")
     void userProcessorOverridesHook() {
         UserProcessor processor = new UserProcessor();
         processor.processData();
@@ -18,7 +18,7 @@ class TemplateMethodTest {
     }
 
     @Test
-    @DisplayName("Should save products as fetched, because the process hook keeps its default")
+    @DisplayName("product processor keeps the default hook")
     void productProcessorUsesDefaultHook() {
         ProductProcessor processor = new ProductProcessor();
         processor.processData();

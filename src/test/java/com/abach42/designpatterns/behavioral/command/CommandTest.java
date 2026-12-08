@@ -22,7 +22,7 @@ class CommandTest {
     }
 
     @Test
-    @DisplayName("Should create a 'Person' element")
+    @DisplayName("create adds a person")
     void createsPerson() {
         invoker.addCommand(new CreatePersonCommand(receiver, "John", 62));
         invoker.runCommands();
@@ -31,7 +31,7 @@ class CommandTest {
     }
 
     @Test
-    @DisplayName("Should create multiple 'Person' elements with ascending Ids")
+    @DisplayName("several creates give ascending ids")
     void createsPersonsWithAscendingIds() {
         invoker.addCommand(new CreatePersonCommand(receiver, "John", 62));
         invoker.addCommand(new CreatePersonCommand(receiver, "Peter", 43));
@@ -47,7 +47,7 @@ class CommandTest {
     }
 
     @Test
-    @DisplayName("Should update a 'Person' element in place")
+    @DisplayName("update replaces a person in place")
     void updatesPersonInPlace() {
         invoker.addCommand(new CreatePersonCommand(receiver, "Saul", 62));
         invoker.addCommand(new CreatePersonCommand(receiver, "Peter", 43));
@@ -60,7 +60,7 @@ class CommandTest {
     }
 
     @Test
-    @DisplayName("Should throw on update of an unknown Id")
+    @DisplayName("update of an unknown id throws")
     void updateOfUnknownIdFails() {
         invoker.addCommand(new UpdatePersonCommand(receiver, new Person(1L, "Paul", 34)));
 
@@ -68,7 +68,7 @@ class CommandTest {
     }
 
     @Test
-    @DisplayName("Should give a new unique Id after update and delete")
+    @DisplayName("ids stay unique after update and delete")
     void idsStayUniqueAfterUpdateAndDelete() {
         invoker.addCommand(new CreatePersonCommand(receiver, "John", 62));
         invoker.addCommand(new CreatePersonCommand(receiver, "Peter", 43));
@@ -83,7 +83,7 @@ class CommandTest {
     }
 
     @Test
-    @DisplayName("Should delete a 'Person' element")
+    @DisplayName("delete removes a person")
     void deletesPerson() {
         invoker.addCommand(new CreatePersonCommand(receiver, "Peter", 62));
         invoker.addCommand(new DeletePersonCommand(receiver, 1L));
@@ -93,7 +93,7 @@ class CommandTest {
     }
 
     @Test
-    @DisplayName("Should throw on delete of an unknown Id")
+    @DisplayName("delete of an unknown id throws")
     void deleteOfUnknownIdFails() {
         invoker.addCommand(new DeletePersonCommand(receiver, 1L));
 
@@ -101,7 +101,7 @@ class CommandTest {
     }
 
     @Test
-    @DisplayName("Should undo the last commands step by step")
+    @DisplayName("undo reverts the last commands step by step")
     void undoesLastCommands() {
         invoker.addCommand(new CreatePersonCommand(receiver, "John", 62));
         invoker.addCommand(new UpdatePersonCommand(receiver, new Person(1L, "Paul", 34)));
@@ -120,7 +120,7 @@ class CommandTest {
     }
 
     @Test
-    @DisplayName("Should run each command only once")
+    @DisplayName("each command runs only once")
     void commandsRunOnlyOnce() {
         invoker.addCommand(new CreatePersonCommand(receiver, "John", 62));
         invoker.runCommands();

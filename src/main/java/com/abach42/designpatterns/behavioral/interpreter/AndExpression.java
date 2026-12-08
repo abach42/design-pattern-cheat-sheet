@@ -1,6 +1,6 @@
 package com.abach42.designpatterns.behavioral.interpreter;
 
-// NonTerminalExpression
+// "Nonterminal Expression"
 public record AndExpression(Expression first, Expression second) implements Expression {
 
     @Override

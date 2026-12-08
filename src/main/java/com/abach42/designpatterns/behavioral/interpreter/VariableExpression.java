@@ -1,6 +1,6 @@
 package com.abach42.designpatterns.behavioral.interpreter;
 
-// TerminalExpression
+// "Terminal Expression"
 public record VariableExpression(String name) implements Expression {
 
     @Override
