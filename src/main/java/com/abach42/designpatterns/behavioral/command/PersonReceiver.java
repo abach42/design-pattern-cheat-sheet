@@ -20,6 +20,11 @@ public class PersonReceiver {
         return person;
     }
 
+    public Person getPerson(long id) {
+        requireExisting(id);
+        return persons.get(id);
+    }
+
     public void updatePerson(Person person) {
         if (person.id() == null) {
             throw new IllegalArgumentException("Person needs an Id to be updated");
@@ -31,6 +36,11 @@ public class PersonReceiver {
     public void deletePerson(long id) {
         requireExisting(id);
         persons.remove(id);
+    }
+
+    // puts a deleted person back with its old id
+    public void restorePerson(Person person) {
+        persons.put(person.id(), person);
     }
 
     public List<Person> getPersons() {

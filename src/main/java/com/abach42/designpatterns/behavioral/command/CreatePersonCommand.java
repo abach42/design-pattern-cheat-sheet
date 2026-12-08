@@ -5,6 +5,7 @@ public class CreatePersonCommand implements Command {
     private final PersonReceiver receiver;
     private final String name;
     private final Integer age;
+    private Person created;
 
     public CreatePersonCommand(PersonReceiver receiver, String name, Integer age) {
         this.receiver = receiver;
@@ -14,6 +15,11 @@ public class CreatePersonCommand implements Command {
 
     @Override
     public void execute() {
-        receiver.createPerson(name, age);
+        created = receiver.createPerson(name, age);
+    }
+
+    @Override
+    public void undo() {
+        receiver.deletePerson(created.id());
     }
 }

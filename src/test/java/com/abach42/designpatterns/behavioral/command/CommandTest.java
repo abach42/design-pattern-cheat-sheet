@@ -109,6 +109,25 @@ class CommandTest {
     }
 
     @Test
+    @DisplayName("Should undo the last commands step by step")
+    void testUndoLastCommands() {
+        invoker.addCommand(new CreatePersonCommand(receiver, "John", 62));
+        invoker.addCommand(new UpdatePersonCommand(receiver, new Person(1L, "Paul", 34)));
+        invoker.addCommand(new DeletePersonCommand(receiver, 1L));
+        invoker.runCommands();
+        assertTrue(receiver.getPersons().isEmpty());
+
+        invoker.undoLast();
+        assertEquals(List.of(new Person(1L, "Paul", 34)), receiver.getPersons());
+
+        invoker.undoLast();
+        assertEquals(List.of(new Person(1L, "John", 62)), receiver.getPersons());
+
+        invoker.undoLast();
+        assertTrue(receiver.getPersons().isEmpty());
+    }
+
+    @Test
     @DisplayName("Should run each command only once")
     void testCommandsRunOnlyOnce() {
         invoker.addCommand(new CreatePersonCommand(receiver, "John", 62));

@@ -4,6 +4,7 @@ public class DeletePersonCommand implements Command {
 
     private final PersonReceiver receiver;
     private final long id;
+    private Person deleted;
 
     public DeletePersonCommand(PersonReceiver receiver, long id) {
         this.receiver = receiver;
@@ -12,6 +13,12 @@ public class DeletePersonCommand implements Command {
 
     @Override
     public void execute() {
+        deleted = receiver.getPerson(id);
         receiver.deletePerson(id);
+    }
+
+    @Override
+    public void undo() {
+        receiver.restorePerson(deleted);
     }
 }

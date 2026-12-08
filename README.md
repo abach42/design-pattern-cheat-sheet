@@ -504,7 +504,7 @@ This behavioral pattern separates tasks into small steps, enables high reusabili
 
 :pill: [Command JUnit test](src/test/java/com/abach42/designpatterns/behavioral/command/CommandTest.java)
 
-In this example the receiver also acts as data storage; both could be separated. It hands out ids from a counter, so ids stay unique after updates and deletes. The invoker removes each command from its queue when it runs it.
+In this example the receiver also acts as data storage; both could be separated. It hands out ids from a counter, so ids stay unique after updates and deletes. The invoker removes each command from its queue when it runs it and keeps it in a history, so the last commands can be undone. Each command remembers what it needs to undo itself.
 
 #### Command client code example
 
@@ -520,6 +520,8 @@ invoker.addCommand(new UpdatePersonCommand(receiver, new Person(1L, "Paul", 34))
 invoker.addCommand(new DeletePersonCommand(receiver, 1L));
 
 invoker.runCommands();
+
+invoker.undoLast(); // brings person 1 back
 ``` 
 
 ### Interpreter Pattern in Java
