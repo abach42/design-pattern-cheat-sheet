@@ -1,10 +1,7 @@
 package com.abach42.designpatterns.structural.adapter;
 
-public interface Target<T> {
+// the interface the client wants to use
+public interface Target {
 
-    T fetchData();
-
-    record Record(Integer id, String name) {
-
-    }
+    Person fetchPerson();
 }

@@ -1,7 +1,10 @@
 package com.abach42.designpatterns.structural.adapter;
 
-@FunctionalInterface
-public interface StreamAdaptee<T> {
+import java.util.stream.Stream;
 
-    T fetchDataFromStream();
+// existing source that delivers comma separated lines
+@FunctionalInterface
+public interface StreamAdaptee {
+
+    Stream<String> fetchCsvLines();
 }

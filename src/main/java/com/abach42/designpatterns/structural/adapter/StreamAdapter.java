@@ -1,21 +1,20 @@
 package com.abach42.designpatterns.structural.adapter;
 
-import java.util.stream.Stream;
+public class StreamAdapter implements Target {
 
-public class StreamAdapter implements Target<Record> {
+    private final StreamAdaptee streamAdaptee;
 
-    private final StreamAdaptee<Stream<String>> streamAdaptee;
-
-    public StreamAdapter(StreamAdaptee<Stream<String>> streamAdaptee) {
+    public StreamAdapter(StreamAdaptee streamAdaptee) {
         this.streamAdaptee = streamAdaptee;
     }
 
     @Override
-    public Record fetchData() {
-        return streamAdaptee.fetchDataFromStream()
-                .map(s -> s.split(","))
-                .map(arr -> new Record(Integer.parseInt(arr[0]), arr[1]))
+    public Person fetchPerson() {
+        String line = streamAdaptee.fetchCsvLines()
                 .findFirst()
-                .orElse(new Record(null, null));
+                .orElseThrow();
+
+        String[] columns = line.split(",", 2);
+        return new Person(Integer.parseInt(columns[0].trim()), columns[1].trim());
     }
 }

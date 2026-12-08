@@ -6,29 +6,25 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-public class AdapterTest {
+class AdapterTest {
 
     @Test
-    @DisplayName("Target of 'ApiAdapter' should result in expected 'Record'")
-    public void testApiAdapter() {
-        ApiAdaptee<String> fakeApiAdaptee = () -> "{\"id\": 42, \"name\": \"John Doe\"}";
-        Target<Record> target = new ApiAdapter(fakeApiAdaptee);
-        Record actualRecord = target.fetchData();
+    @DisplayName("api adapter turns json into a person")
+    void apiAdapterTurnsJsonIntoPerson() {
+        ApiAdaptee externalApi = () -> "{\"id\": 42, \"name\": \"John Doe\"}";
 
-        Record expectedRecord = new Target.Record(42, "John Doe");
+        Target target = new ApiAdapter(externalApi);
 
-        assertEquals(expectedRecord, actualRecord);
+        assertEquals(new Person(42, "John Doe"), target.fetchPerson());
     }
 
     @Test
-    @DisplayName("Target of 'StreamAdapter' should result in expected 'Record'")
-    public void testStreamAdapter() {
-        StreamAdaptee<Stream<String>> fakeStreamAdaptee = () -> Stream.of("42,John Doe");
-        Target<Record> target = new StreamAdapter(fakeStreamAdaptee);
-        Record actualRecord = target.fetchData();
+    @DisplayName("stream adapter turns a csv line into a person")
+    void streamAdapterTurnsCsvLineIntoPerson() {
+        StreamAdaptee externalStream = () -> Stream.of("42,John Doe");
 
-        Record expectedRecord = new Target.Record(42, "John Doe");
+        Target target = new StreamAdapter(externalStream);
 
-        assertEquals(expectedRecord, actualRecord);
+        assertEquals(new Person(42, "John Doe"), target.fetchPerson());
     }
 }

@@ -5,30 +5,19 @@ import jakarta.json.JsonObject;
 import jakarta.json.JsonReader;
 import java.io.StringReader;
 
-public class ApiAdapter implements Target<Record> {
+public class ApiAdapter implements Target {
 
-    private final ApiAdaptee<String> apiAdaptee;
+    private final ApiAdaptee apiAdaptee;
 
-    public ApiAdapter(ApiAdaptee<String> apiAdaptee) {
+    public ApiAdapter(ApiAdaptee apiAdaptee) {
         this.apiAdaptee = apiAdaptee;
     }
 
     @Override
-    public Record fetchData() {
-        String jsonString = apiAdaptee.fetchDataFromApi();
-
-        try (JsonReader jsonReader = Json.createReader(new StringReader(jsonString))) {
-            JsonObject jsonObject = jsonReader.readObject();
-
-            int id = jsonObject.getInt("id");
-            String name = jsonObject.getString("name");
-
-            return new Record(id, name);
-        } catch (Exception e) {
-            //todo log error
-            e.printStackTrace();
+    public Person fetchPerson() {
+        try (JsonReader reader = Json.createReader(new StringReader(apiAdaptee.fetchJson()))) {
+            JsonObject json = reader.readObject();
+            return new Person(json.getInt("id"), json.getString("name"));
         }
-
-        return new Record(null, null);
     }
 }

@@ -232,12 +232,12 @@ The Adapter pattern consists of three main components:
 #### Adapter client code example
 
 ```java
-ApiAdaptee<String> fakeApiAdaptee = () -> "{\"id\": 42, \"name\": \"John Doe\"}";
-Target<Record> apiTarget = new ApiAdapter(fakeApiAdaptee);
-Record actualRecord = apiTarget.fetchData();
-Record expeRecord = new Target.Record(42, "John Doe");
+ApiAdaptee externalApi = () -> "{\"id\": 42, \"name\": \"John Doe\"}";
+
+Target target = new ApiAdapter(externalApi);
+Person person = target.fetchPerson(); // Person[id=42, name=John Doe]
 ```
-In this example `fakeApiAdaptee` represents external code or an API without code insight.
+In this example `externalApi` represents external code or an API without code insight.
 
 ### Bridge Pattern in Java
 
