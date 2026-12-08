@@ -13,7 +13,7 @@ public class PersonReceiver {
     private final Map<Long, Person> persons = new LinkedHashMap<>();
     private long lastId = 0L;
 
-    public Person createPerson(String name, Integer age) {
+    public Person createPerson(String name, int age) {
         lastId++;
         Person person = new Person(lastId, name, age);
         persons.put(lastId, person);
@@ -26,9 +26,6 @@ public class PersonReceiver {
     }
 
     public void updatePerson(Person person) {
-        if (person.id() == null) {
-            throw new IllegalArgumentException("Person needs an Id to be updated");
-        }
         requireExisting(person.id());
         persons.put(person.id(), person);
     }

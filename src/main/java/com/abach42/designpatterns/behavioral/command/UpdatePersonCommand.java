@@ -13,9 +13,6 @@ public class UpdatePersonCommand implements Command {
 
     @Override
     public void execute() {
-        if (person.id() == null) {
-            throw new IllegalArgumentException("Person needs an Id to be updated");
-        }
         previous = receiver.getPerson(person.id());
         receiver.updatePerson(person);
     }

@@ -68,14 +68,6 @@ class CommandTest {
     }
 
     @Test
-    @DisplayName("Should throw because Id missing on update")
-    void updateWithoutIdFails() {
-        invoker.addCommand(new UpdatePersonCommand(receiver, new Person(null, "Paul", 34)));
-
-        assertThrows(IllegalArgumentException.class, invoker::runCommands);
-    }
-
-    @Test
     @DisplayName("Should give a new unique Id after update and delete")
     void idsStayUniqueAfterUpdateAndDelete() {
         invoker.addCommand(new CreatePersonCommand(receiver, "John", 62));

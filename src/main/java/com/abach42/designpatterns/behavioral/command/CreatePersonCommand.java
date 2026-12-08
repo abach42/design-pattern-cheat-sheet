@@ -4,10 +4,10 @@ public class CreatePersonCommand implements Command {
 
     private final PersonReceiver receiver;
     private final String name;
-    private final Integer age;
+    private final int age;
     private Person created;
 
-    public CreatePersonCommand(PersonReceiver receiver, String name, Integer age) {
+    public CreatePersonCommand(PersonReceiver receiver, String name, int age) {
         this.receiver = receiver;
         this.name = name;
         this.age = age;
