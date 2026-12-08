@@ -1,17 +1,20 @@
 package com.abach42.designpatterns.behavioral.interpreter;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Map;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-public class InterpreterTest {
+class InterpreterTest {
+
+    private final Context context = new Context(Map.of("a", true, "b", false, "c", true));
 
     @Test
-    void testExpressionTreeWithNot() {
-        Context context = new Context(Map.of("a", true, "b", false, "c", true));
-
+    @DisplayName("a AND NOT (b OR c) is false")
+    void expressionTree() {
         Expression expression = new AndExpression(
                 new VariableExpression("a"),
                 new NotExpression(
@@ -26,10 +29,18 @@ public class InterpreterTest {
     }
 
     @Test
-    void testOnlyNotExpression() {
-        Context context = new Context(Map.of("a", false));
+    @DisplayName("NOT b is true")
+    void notExpression() {
+        Expression expression = new NotExpression(new VariableExpression("b"));
 
-        Expression expression = new NotExpression(new VariableExpression("a"));
         assertTrue(expression.interpret(context));
+    }
+
+    @Test
+    @DisplayName("an unknown variable is reported")
+    void unknownVariableThrows() {
+        Expression expression = new VariableExpression("x");
+
+        assertThrows(IllegalArgumentException.class, () -> expression.interpret(context));
     }
 }
