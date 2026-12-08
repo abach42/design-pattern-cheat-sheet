@@ -6,7 +6,7 @@
 
   <groupId>com.abach42.design-patterns-cheat-sheet</groupId>
   <artifactId>designpatterns</artifactId>
-  <version>3.0.0-SNAPSHOT</version>
+  <version>4.0.0-SNAPSHOT</version>
 
   <name>designpatterns</name>
   <description>Java design patterns cheat sheet: all 23 Gang of Four (GoF) patterns with examples and JUnit tests</description>
