@@ -9,12 +9,12 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-public class DecoratorTest {
+class DecoratorTest {
 
-    @DisplayName("Should calculate the correct sum")
+    @DisplayName("decorators add their price to the component")
     @MethodSource("decoratorProvider")
     @ParameterizedTest(name = "{0}: price = {2}")
-    public void testDecoratorCalculates(String name, Component component,
+    void decoratorsAddUpThePrice(String name, Component component,
             BigDecimal expectedPrice) {
         BigDecimal actualPrice = component.calculatePrice();
         assertEquals(expectedPrice, actualPrice);
@@ -32,9 +32,9 @@ public class DecoratorTest {
                         new BigDecimal("7.87")
                 ),
                 Arguments.of(
-                        "Soy+DarkRosted",
-                        new Soy(
-                                new DarkRostedComponent()
+                        "DarkRoast+Soy",
+                        new SoyDecorator(
+                                new DarkRoastComponent()
                         ),
                         new BigDecimal("7.78")
                 ),

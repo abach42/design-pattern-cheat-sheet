@@ -4,12 +4,14 @@ import java.math.BigDecimal;
 
 public class ChocolateDecorator extends Decorator {
 
+    private static final BigDecimal PRICE = new BigDecimal("1.99");
+
     public ChocolateDecorator(Component component) {
         super(component);
     }
 
     @Override
     public BigDecimal calculatePrice() {
-        return component.calculatePrice().add(new BigDecimal("1.99"));
+        return component.calculatePrice().add(PRICE);
     }
 }
