@@ -120,23 +120,18 @@
       </plugins>
     </pluginManagement>
     <plugins>
-      <!-- fails fast with a clear message when the build does not run on Java 21+ -->
+      <!-- compiles and tests with an installed JDK 21+, even if Maven itself runs on an older JDK;
+           fails with a clear message when none is found -->
       <plugin>
-        <artifactId>maven-enforcer-plugin</artifactId>
-        <version>3.6.3</version>
+        <artifactId>maven-toolchains-plugin</artifactId>
+        <version>3.2.0</version>
         <executions>
           <execution>
-            <id>enforce-java</id>
             <goals>
-              <goal>enforce</goal>
+              <goal>select-jdk-toolchain</goal>
             </goals>
             <configuration>
-              <rules>
-                <requireJavaVersion>
-                  <version>[21,)</version>
-                  <message>Java 21 or newer is required. Set JAVA_HOME to a JDK 21.</message>
-                </requireJavaVersion>
-              </rules>
+              <version>[21,)</version>
             </configuration>
           </execution>
         </executions>

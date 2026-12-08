@@ -833,7 +833,7 @@ public void visitAnimals(Visitor visitor) {
 
 ## Run the examples
 
-Requirements: Java 21 and Maven.
+Requirements: an installed JDK 21 or newer. Maven itself may run on an older JDK; the build finds the JDK 21 on its own (maven-toolchains-plugin).
 
 ```shell
 git clone https://github.com/abach42/design-pattern-cheat-sheet.git
