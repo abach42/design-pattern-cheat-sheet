@@ -2,7 +2,6 @@ package com.abach42.designpatterns.behavioral.observer.propertychange;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import com.abach42.designpatterns.behavioral.observer.RouteEntity;
 import java.awt.geom.Point2D;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

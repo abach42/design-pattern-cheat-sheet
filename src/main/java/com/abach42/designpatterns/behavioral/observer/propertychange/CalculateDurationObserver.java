@@ -1,7 +1,5 @@
 package com.abach42.designpatterns.behavioral.observer.propertychange;
 
-import com.abach42.designpatterns.behavioral.observer.RouteEntity;
-
 public class CalculateDurationObserver extends AbstractObserver {
 
     private static final double SPEED_KMH = 5;

@@ -1,7 +1,5 @@
 package com.abach42.designpatterns.behavioral.observer.simple;
 
-import com.abach42.designpatterns.behavioral.observer.RouteEntity;
-
 public interface Subject {
 
     void attachObserver(AbstractObserver observer);

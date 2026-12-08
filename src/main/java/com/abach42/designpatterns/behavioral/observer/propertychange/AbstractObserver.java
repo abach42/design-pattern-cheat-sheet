@@ -1,6 +1,5 @@
 package com.abach42.designpatterns.behavioral.observer.propertychange;
 
-import com.abach42.designpatterns.behavioral.observer.RouteEntity;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 
