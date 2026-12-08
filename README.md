@@ -10,6 +10,8 @@ Use it in your daily Java work to quickly decide which design pattern fits a pro
 
 > Remark: The class names follow the roles of each pattern (e.g. `Creator`, `Adaptee`, `Visitor`) so you can recognize its structure. In practice, you would name classes after their function. The unit tests are not meant to be complete; they demonstrate how each pattern works. The focus of this cheat sheet is choosing a pattern quickly – or deliberately not choosing one – to avoid over-engineering.
 
+> Every pattern stands on its own: read and use it independently of any other pattern. A variant of a pattern counts as a pattern of its own. That is why code is duplicated across the project on purpose – each package contains everything it needs and never uses classes from another pattern.
+
 ## Table of Contents
 
 | Creational Patterns | Structural Patterns | Behavioral Patterns |
