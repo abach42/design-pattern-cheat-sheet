@@ -740,11 +740,10 @@ The key idea behind the Strategy pattern is to encapsulate algorithms into separ
 #### Strategy client code example
 
 ```java
-CalculatorContext calculator = new CalculatorContext();
-calculator.setBehavior(new AdditionStrategy());
-calculator.calculate(2,6); // 8
-calculator.setBehavior(new MultiplicationStrategy());
-calculator.calculate(2,6); // 12
+CalculatorContext calculator = new CalculatorContext(new AdditionStrategy());
+calculator.calculate(2, 6); // 8
+calculator.setStrategy(new MultiplicationStrategy());
+calculator.calculate(2, 6); // 12
 ```
 
 ### Template Method Pattern in Java
