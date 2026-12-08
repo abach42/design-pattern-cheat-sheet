@@ -637,13 +637,16 @@ dialog.statusLabel().getText();       // "order placed"
 
 #### Memento client code example
 
-```java       
+The `Memento` is nested in the `Originator` with a private field, so only the originator can read it. The `Caretaker` only keeps it.
+
+```java
 Originator originator = new Originator("foo");
 Caretaker caretaker = new Caretaker();
-originator.changeState("bar");
-caretaker.addMemento(originator.createSnapshot());
-originator.restoreSnapshot(caretaker.getMemento(0));
-String actualFooBar = originator.getState();
+
+caretaker.save(originator.createSnapshot());
+originator.append("bar");                      // "foo, bar"
+
+originator.restoreSnapshot(caretaker.undo());  // "foo"
 ```
 
 ### Observer Pattern in Java

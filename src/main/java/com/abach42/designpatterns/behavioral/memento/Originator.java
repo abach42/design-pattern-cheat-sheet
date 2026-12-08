@@ -12,8 +12,8 @@ public class Originator {
         return state;
     }
 
-    public void changeState(String state) {
-        this.state += ", " + state;
+    public void append(String text) {
+        state += ", " + text;
     }
 
     public Memento createSnapshot() {
@@ -21,7 +21,16 @@ public class Originator {
     }
 
     public void restoreSnapshot(Memento memento) {
-        state = memento.state();
+        state = memento.state;
+    }
+
+    // opaque to everyone else: only the originator can read the saved state
+    public static final class Memento {
+
+        private final String state;
+
+        private Memento(String state) {
+            this.state = state;
+        }
     }
 }
- 

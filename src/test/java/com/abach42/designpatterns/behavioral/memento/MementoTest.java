@@ -5,25 +5,24 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-public class MementoTest {
+class MementoTest {
 
     @Test
-    @DisplayName("Test Memento change and restore history")
-    public void testMenento() {
+    @DisplayName("snapshots restore earlier states step by step")
+    void snapshotsRestoreEarlierStates() {
         Originator originator = new Originator("foo");
-
         Caretaker caretaker = new Caretaker();
-        originator.changeState("bar");
-        caretaker.addMemento(originator.createSnapshot());
-        originator.restoreSnapshot(caretaker.getMemento(0));
-        String actualFooBar = originator.getState();
 
-        originator.changeState("baz");
-        caretaker.addMemento(originator.createSnapshot());
-        originator.restoreSnapshot(caretaker.getMemento(1));
-        String actualFooBarBaz = originator.getState();
+        caretaker.save(originator.createSnapshot());
+        originator.append("bar");
+        caretaker.save(originator.createSnapshot());
+        originator.append("baz");
+        assertEquals("foo, bar, baz", originator.getState());
 
-        assertEquals("foo, bar", actualFooBar);
-        assertEquals("foo, bar, baz", actualFooBarBaz);
+        originator.restoreSnapshot(caretaker.undo());
+        assertEquals("foo, bar", originator.getState());
+
+        originator.restoreSnapshot(caretaker.undo());
+        assertEquals("foo", originator.getState());
     }
 }
