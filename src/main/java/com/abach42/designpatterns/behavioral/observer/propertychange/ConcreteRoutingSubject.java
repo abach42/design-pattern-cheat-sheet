@@ -18,11 +18,6 @@ public class ConcreteRoutingSubject implements Subject {
     }
 
     @Override
-    public RouteEntity getRouteEntity() {
-        return route;
-    }
-
-    @Override
     public void attachObserver(PropertyChangeListener listener) {
         propertyChangeSupport.addPropertyChangeListener(listener);
     }

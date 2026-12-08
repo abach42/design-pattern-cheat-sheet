@@ -9,8 +9,6 @@ public interface Subject {
 
     void setRouteEntity(RouteEntity route);
 
-    RouteEntity getRouteEntity();
-
     void attachObserver(PropertyChangeListener listener);
 
     void detachObserver(PropertyChangeListener listener);
