@@ -2,30 +2,34 @@ package com.abach42.designpatterns.creational.prototype;
 
 public class CirclePrototype extends Prototype {
 
-    public int radius;
+    private final int radius;
 
-    public CirclePrototype() {
+    public CirclePrototype(int x, int y, String color, int radius) {
+        super(x, y, color);
+        this.radius = radius;
     }
 
-    public CirclePrototype(CirclePrototype prototype) {
-        super(prototype);
-        this.radius = prototype.radius;
+    private CirclePrototype(CirclePrototype source) {
+        super(source);
+        this.radius = source.radius;
     }
 
     @Override
-    public Prototype clone() {
+    public CirclePrototype copy() {
         return new CirclePrototype(this);
     }
 
-    @Override
-    public boolean equals(Object comparison) {
-        if (!(comparison instanceof CirclePrototype)
-                || !super.equals(comparison)
-        ) {
-            return false;
-        }
+    public int getRadius() {
+        return radius;
+    }
 
-        CirclePrototype prototype = (CirclePrototype) comparison;
-        return prototype.radius == this.radius;
+    @Override
+    public boolean equals(Object other) {
+        return super.equals(other) && radius == ((CirclePrototype) other).radius;
+    }
+
+    @Override
+    public int hashCode() {
+        return 31 * super.hashCode() + radius;
     }
 }

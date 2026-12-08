@@ -1,31 +1,58 @@
 package com.abach42.designpatterns.creational.prototype;
 
-import java.awt.Point;
+import java.util.Objects;
 
-public abstract class Prototype extends Point {
+public abstract class Prototype {
 
-    // interface Cloneable for the type Prototype, already defined by Point2D, consider to use it otherwise
-    public String color;
+    private int x;
+    private int y;
+    private final String color;
 
-    public Prototype() {
+    protected Prototype(int x, int y, String color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
     }
 
-    public Prototype(Prototype prototype) {
-        super(prototype.x, prototype.y);
-        this.color = prototype.color;
+    protected Prototype(Prototype source) {
+        this(source.x, source.y, source.color);
     }
 
-    public abstract Prototype clone();
+    // named copy() instead of clone() to stay away from Object.clone() and Cloneable
+    public abstract Prototype copy();
+
+    public void moveTo(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public String getColor() {
+        return color;
+    }
 
     @Override
-    public boolean equals(Object comparison) {
-        if (!(comparison instanceof Prototype)) {
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (other == null || getClass() != other.getClass()) {
             return false;
         }
 
-        Prototype prototype = (Prototype) comparison;
-        return prototype.x == this.x
-                && prototype.y == this.y
-                && color.equals(prototype.color);
+        Prototype prototype = (Prototype) other;
+        return x == prototype.x && y == prototype.y && Objects.equals(color, prototype.color);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(x, y, color);
     }
 }

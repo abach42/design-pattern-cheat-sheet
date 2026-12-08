@@ -2,30 +2,34 @@ package com.abach42.designpatterns.creational.prototype;
 
 public class SquarePrototype extends Prototype {
 
-    public int side;
+    private final int side;
 
-    public SquarePrototype() {
+    public SquarePrototype(int x, int y, String color, int side) {
+        super(x, y, color);
+        this.side = side;
     }
 
-    public SquarePrototype(SquarePrototype prototype) {
-        super(prototype);
-        this.side = prototype.side;
+    private SquarePrototype(SquarePrototype source) {
+        super(source);
+        this.side = source.side;
     }
 
     @Override
-    public Prototype clone() {
+    public SquarePrototype copy() {
         return new SquarePrototype(this);
     }
 
-    @Override
-    public boolean equals(Object comparison) {
-        if (!(comparison instanceof SquarePrototype)
-                || !super.equals(comparison)
-        ) {
-            return false;
-        }
+    public int getSide() {
+        return side;
+    }
 
-        SquarePrototype prototype = (SquarePrototype) comparison;
-        return prototype.side == this.side;
+    @Override
+    public boolean equals(Object other) {
+        return super.equals(other) && side == ((SquarePrototype) other).side;
+    }
+
+    @Override
+    public int hashCode() {
+        return 31 * super.hashCode() + side;
     }
 }

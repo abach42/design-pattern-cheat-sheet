@@ -3,36 +3,38 @@ package com.abach42.designpatterns.creational.prototype;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-public class PrototypeTest {
+class PrototypeTest {
 
     @Test
-    @DisplayName("Circles Should have different identity but same values")
-    public void testCircleShouldBeNotSameButEqual() {
-        CirclePrototype circlePrototype = new CirclePrototype();
-        circlePrototype.x = 1;
-        circlePrototype.y = 1;
-        circlePrototype.radius = 10;
-        circlePrototype.color = "blue";
+    @DisplayName("a copy is equal to the original but independent of it")
+    void copyIsEqualButIndependent() {
+        CirclePrototype original = new CirclePrototype(1, 1, "blue", 10);
 
-        CirclePrototype actualCircle = (CirclePrototype) circlePrototype.clone();
-        assertNotSame(circlePrototype, actualCircle);
-        assertEquals(circlePrototype, actualCircle);
+        CirclePrototype copy = original.copy();
+        assertNotSame(original, copy);
+        assertEquals(original, copy);
+
+        copy.moveTo(5, 5);
+        assertEquals(1, original.getX());
+        assertEquals(5, copy.getX());
     }
 
     @Test
-    @DisplayName("Squares Should have different identity but same values")
-    public void testSquareShouldBeNotSameButEqual() {
-        SquarePrototype squarePrototype = new SquarePrototype();
-        squarePrototype.x = 1;
-        squarePrototype.y = 1;
-        squarePrototype.side = 10;
-        squarePrototype.color = "yellow";
+    @DisplayName("the client copies without knowing the concrete class")
+    void clientCopiesThroughAbstractType() {
+        List<Prototype> templates = List.of(
+                new CirclePrototype(0, 0, "blue", 10),
+                new SquarePrototype(0, 0, "yellow", 20)
+        );
 
-        SquarePrototype actualSquare = (SquarePrototype) squarePrototype.clone();
-        assertNotSame(squarePrototype, actualSquare);
-        assertEquals(squarePrototype, actualSquare);
+        List<Prototype> copies = templates.stream()
+                .map(Prototype::copy)
+                .toList();
+
+        assertEquals(templates, copies);
     }
 }

@@ -184,14 +184,25 @@ System.out.println(bareboneProduct.toString());
 
 #### Prototype client code example
 
-```java
-CirclePrototype circlePrototype = new CirclePrototype();
-circlePrototype.x = 1;
-circlePrototype.y = 1;
-circlePrototype.radius = 10;
-circlePrototype.color = "blue";
+The method is named `copy()` to stay away from `Object.clone()` and `Cloneable`. Each subclass returns its own type, so no cast is needed.
 
-CirclePrototype circle = (CirclePrototype) circlePrototype.clone();
+```java
+CirclePrototype original = new CirclePrototype(1, 1, "blue", 10);
+CirclePrototype copy = original.copy();
+copy.moveTo(5, 5); // the original stays at 1, 1
+```
+
+The client can copy without knowing the concrete class:
+
+```java
+List<Prototype> templates = List.of(
+    new CirclePrototype(0, 0, "blue", 10),
+    new SquarePrototype(0, 0, "yellow", 20)
+);
+
+List<Prototype> copies = templates.stream()
+    .map(Prototype::copy)
+    .toList();
 ```
 
 ## Structural Design Patterns in Java
