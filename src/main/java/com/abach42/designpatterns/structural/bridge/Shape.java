@@ -1,14 +1,13 @@
 package com.abach42.designpatterns.structural.bridge;
 
-// "Abstraction"
-public abstract class Shape {
+// "Abstraction": holding a renderer is the bridge
+public abstract class Shape<R> {
 
-    //dependency Renderer makes the bridge
-    protected Renderer renderer;
+    protected final Renderer<R> renderer;
 
-    public Shape(Renderer renderer) {
+    protected Shape(Renderer<R> renderer) {
         this.renderer = renderer;
     }
 
-    public abstract Object draw();
+    public abstract R draw();
 }

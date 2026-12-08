@@ -252,25 +252,21 @@ Implementor defines the interface for implementation classes. Concrete Implement
 
 #### Bridge client code example
 
-```java
-Renderer2D renderer2D = new Renderer2D();
-Circle circle = new Circle(renderer2D, 5.0, new Point2D.Double(10, 10));
+The renderer decides what `draw()` returns, so no cast is needed:
 
-Ellipse2D result = (Ellipse2D) circle.draw();
+```java
+Circle<Shape> circle = new Circle<>(new Renderer2D(), 5.0, new Point2D.Double(10, 10));
+Shape result = circle.draw(); // Ellipse2D
 ```
 
 ```java
-Renderer3D renderer3D = new Renderer3D();
-Circle circle = new Circle(renderer3D, 5.0, new Point2D.Double(10, 10));
-
-Circle3DHelper result = (Circle3DHelper) circle.draw();
+Circle<Shape3D> circle = new Circle<>(new Renderer3D(), 5.0, new Point2D.Double(10, 10));
+Shape3D result = circle.draw(); // Circle3D
 ```
 
 ```java
-Renderer3D renderer3D = new Renderer3D();
-Rectangle rectangle = new Rectangle(renderer3D, 10.0, 5.0, new Point2D.Double(0, 0));
-
-Rectangle3DHelper result = (Rectangle3DHelper) rectangle.draw();
+Rectangle<Shape3D> rectangle = new Rectangle<>(new Renderer3D(), 10.0, 5.0, new Point2D.Double(0, 0));
+Shape3D result = rectangle.draw(); // Rectangle3D
 ```
 
 ### Composite Pattern in Java

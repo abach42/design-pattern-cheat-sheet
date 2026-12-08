@@ -2,10 +2,10 @@ package com.abach42.designpatterns.structural.bridge;
 
 import java.awt.geom.Point2D;
 
-// "Implementator"
-public interface Renderer {
+// "Implementor": R is what this renderer produces
+public interface Renderer<R> {
 
-    Object renderCircle(double radius, Point2D center);
+    R renderCircle(double radius, Point2D center);
 
-    Object renderRectangle(double width, double height, Point2D topLeft);
+    R renderRectangle(double width, double height, Point2D topLeft);
 }
