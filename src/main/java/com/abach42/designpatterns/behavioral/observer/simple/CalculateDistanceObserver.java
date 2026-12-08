@@ -1,6 +1,9 @@
 package com.abach42.designpatterns.behavioral.observer.simple;
 
+// pulls the new state from the subject and keeps its own result
 public class CalculateDistanceObserver extends AbstractObserver {
+
+    private double distance;
 
     public CalculateDistanceObserver(Subject subject) {
         super(subject);
@@ -8,7 +11,10 @@ public class CalculateDistanceObserver extends AbstractObserver {
 
     @Override
     public void update() {
-        RouteEntity route = subject.getRouteEntity();
-        route.setDistance(route.calculateDistance());
+        distance = subject.getRouteEntity().distance();
+    }
+
+    public double getDistance() {
+        return distance;
     }
 }

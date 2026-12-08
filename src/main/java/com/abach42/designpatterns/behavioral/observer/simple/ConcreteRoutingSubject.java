@@ -1,5 +1,6 @@
 package com.abach42.designpatterns.behavioral.observer.simple;
 
+import com.abach42.designpatterns.behavioral.observer.RouteEntity;
 import java.util.ArrayList;
 import java.util.List;
 

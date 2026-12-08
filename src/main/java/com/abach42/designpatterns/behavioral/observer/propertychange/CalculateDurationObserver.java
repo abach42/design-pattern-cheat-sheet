@@ -1,11 +1,19 @@
 package com.abach42.designpatterns.behavioral.observer.propertychange;
 
+import com.abach42.designpatterns.behavioral.observer.RouteEntity;
+
 public class CalculateDurationObserver extends AbstractObserver {
 
-    private static final int SPEED_KMH = 5;
+    private static final double SPEED_KMH = 5;
 
-    // does not read the distance another observer wrote: the order of observers must not matter
-    public CalculateDurationObserver() {
-        super(route -> route.setDuration((float) route.calculateDistance() / SPEED_KMH));
+    private double durationHours;
+
+    @Override
+    protected void onChange(RouteEntity route) {
+        durationHours = route.distance() / SPEED_KMH;
+    }
+
+    public double getDurationHours() {
+        return durationHours;
     }
 }

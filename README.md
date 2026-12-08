@@ -667,16 +667,20 @@ originator.restoreSnapshot(caretaker.undo());  // "foo"
 
 #### Observer client code example
 
+The route is immutable; each observer pulls it from the subject and keeps its own result.
+
 ```java
 Subject subject = new ConcreteRoutingSubject();
-subject.attachObserver(new CalculateDistanceObserver(subject));
-subject.attachObserver(new CalculateDurationObserver(subject));
+CalculateDistanceObserver distanceObserver = new CalculateDistanceObserver(subject);
+CalculateDurationObserver durationObserver = new CalculateDurationObserver(subject);
+subject.attachObserver(distanceObserver);
+subject.attachObserver(durationObserver);
 
-RouteEntity route = new RouteEntity("way home", new Point(0, 0), new Point(20, 20));
+RouteEntity route = new RouteEntity("way home", new Point2D.Double(0, 0), new Point2D.Double(20, 20));
 subject.setRouteEntity(route);
 
-route.getDistance(); // 28.28
-route.getDuration(); // 5.66
+distanceObserver.getDistance();      // 28.28
+durationObserver.getDurationHours(); // 5.66
 ```
 
 #### Variant: Observer with java.beans.PropertyChangeListener
@@ -687,10 +691,11 @@ The client code is almost the same as above. The observers get the new route wit
 
 ```java
 Subject subject = new ConcreteRoutingSubject();
-subject.attachObserver(new CalculateDistanceObserver());
-subject.attachObserver(new CalculateDurationObserver());
+CalculateDistanceObserver distanceObserver = new CalculateDistanceObserver();
+subject.attachObserver(distanceObserver);
 
 subject.setRouteEntity(route);
+distanceObserver.getDistance(); // 28.28
 ```
 
 :bulb: [Observer with PropertyChangeListener Java source code](src/main/java/com/abach42/designpatterns/behavioral/observer/propertychange/)
