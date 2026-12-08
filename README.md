@@ -337,7 +337,7 @@ System.out.println(String.format("%.2f", order.calculatePrice()));
 
 ```java
 OrderFacade facade = new OrderFacade();
-String result = facade.placeOrder("Laptop", 2, 2000.0);
+String result = facade.placeOrder("Laptop", 2, new BigDecimal("2000.00"));
 ```
 ```java
 public class OrderFacade {
@@ -345,9 +345,9 @@ public class OrderFacade {
     private final InventoryManager inventoryManager;
     private final ShippingService shippingService;
     
-    // ... some constructor
+    // ... constructor taking the subsystems, so they can be replaced
 
-    public String placeOrder(String product, int quantity, double amount) {
+    public String placeOrder(String product, int quantity, BigDecimal amount) {
         // operations accessing fields of subsystems
         
         return // some value

@@ -1,8 +1,10 @@
 package com.abach42.designpatterns.structural.facade;
 
+import java.math.BigDecimal;
+
 public class PaymentProcessor {
 
-    public boolean processPayment(double amount) {
-        return amount > 0;
+    public boolean processPayment(BigDecimal amount) {
+        return amount.signum() > 0;
     }
 }
