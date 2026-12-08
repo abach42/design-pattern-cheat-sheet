@@ -574,6 +574,8 @@ boolean result = expr.interpret(context); // false
 
 #### Variant 1: Using Java's built-in iterator
 
+Implement `Iterable` and hand out the iterator of the underlying collection. This is often all you need, and it works with for-each.
+
 :bulb: [Simple Iterator Java source code](src/main/java/com/abach42/designpatterns/behavioral/iterator/simple)
 
 :pill: [Simple Iterator JUnit test](src/test/java/com/abach42/designpatterns/behavioral/iterator/simple/SimpleIteratorTest.java)
@@ -587,13 +589,14 @@ boolean result = expr.interpret(context); // false
 #### Iterator client code example
 
 ```java
-List<Integer> numbers = new ArrayList<>(List.of(1, 2));
-ConcreteAggregate<Integer> aggregate = new ConcreteAggregate<>(numbers);
+ConcreteAggregate<Integer> aggregate = new ConcreteAggregate<>(List.of(1, 2, 3));
 Iterator<Integer> iterator = aggregate.createIterator();
 
-List<Integer> result = new ArrayList<>();
 while (iterator.hasNext()) {
-    result.add(iterator.next());
+    iterator.next();
+}
+
+for (Integer number : aggregate) { // works too, Aggregate extends Iterable
 }
 ```
 

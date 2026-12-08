@@ -11,7 +11,6 @@ public class ConcreteIterator<T> implements Iterator<T> {
 
     public ConcreteIterator(List<T> items) {
         this.items = items;
-        this.position = 0;
     }
 
     @Override

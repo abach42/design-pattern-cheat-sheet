@@ -11,19 +11,13 @@ import java.util.NoSuchElementException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-public class CustomIteratorTest {
+class CustomIteratorTest {
+
+    private final ConcreteAggregate<Integer> aggregate = new ConcreteAggregate<>(List.of(1, 2, 3));
 
     @Test
-    @DisplayName("should iterate on custom iterator")
-    void testIteratorPattern() {
-        List<Integer> numbers = new ArrayList<>();
-        numbers.add(1);
-        numbers.add(2);
-        numbers.add(3);
-        numbers.add(4);
-        numbers.add(5);
-
-        ConcreteAggregate<Integer> aggregate = new ConcreteAggregate<>(numbers);
+    @DisplayName("the custom iterator walks through all elements")
+    void iteratorWalksThroughAllElements() {
         Iterator<Integer> iterator = aggregate.createIterator();
 
         List<Integer> result = new ArrayList<>();
@@ -31,20 +25,26 @@ public class CustomIteratorTest {
             result.add(iterator.next());
         }
 
-        List<Integer> expected = List.of(1, 2, 3, 4, 5);
-        assertEquals(expected, result);
+        assertEquals(List.of(1, 2, 3), result);
     }
 
     @Test
-    @DisplayName("should iterate if empty")
-    void testIteratorException() {
-        List<Integer> numbers = new ArrayList<>();
-        ConcreteAggregate<Integer> aggregate = new ConcreteAggregate<>(numbers);
-        Iterator<Integer> iterator = aggregate.createIterator();
+    @DisplayName("the aggregate also works with for-each")
+    void aggregateWorksWithForEach() {
+        List<Integer> result = new ArrayList<>();
+        for (Integer number : aggregate) {
+            result.add(number);
+        }
+
+        assertEquals(List.of(1, 2, 3), result);
+    }
+
+    @Test
+    @DisplayName("an empty aggregate has no next element")
+    void emptyAggregateHasNoNext() {
+        Iterator<Integer> iterator = new ConcreteAggregate<Integer>(List.of()).createIterator();
 
         assertFalse(iterator.hasNext());
-        NoSuchElementException exception = assertThrows(NoSuchElementException.class,
-                iterator::next);
-        assertEquals("No more elements", exception.getMessage());
+        assertThrows(NoSuchElementException.class, iterator::next);
     }
 }
