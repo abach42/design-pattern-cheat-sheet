@@ -10,7 +10,7 @@ class TemplateMethodTest {
 
     @Test
     @DisplayName("Should save users sorted by name, because the process hook is overridden")
-    void testUserProcessorOverridesHook() {
+    void userProcessorOverridesHook() {
         UserProcessor processor = new UserProcessor();
         processor.processData();
 
@@ -19,7 +19,7 @@ class TemplateMethodTest {
 
     @Test
     @DisplayName("Should save products as fetched, because the process hook keeps its default")
-    void testProductProcessorUsesDefaultHook() {
+    void productProcessorUsesDefaultHook() {
         ProductProcessor processor = new ProductProcessor();
         processor.processData();
 

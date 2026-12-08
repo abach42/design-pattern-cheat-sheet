@@ -23,7 +23,7 @@ class CommandTest {
 
     @Test
     @DisplayName("Should create a 'Person' element")
-    void testCreateCommand() {
+    void createsPerson() {
         invoker.addCommand(new CreatePersonCommand(receiver, "John", 62));
         invoker.runCommands();
 
@@ -32,7 +32,7 @@ class CommandTest {
 
     @Test
     @DisplayName("Should create multiple 'Person' elements with ascending Ids")
-    void testCreateCommandCreateMultipleElements() {
+    void createsPersonsWithAscendingIds() {
         invoker.addCommand(new CreatePersonCommand(receiver, "John", 62));
         invoker.addCommand(new CreatePersonCommand(receiver, "Peter", 43));
         invoker.addCommand(new CreatePersonCommand(receiver, "James", 21));
@@ -48,7 +48,7 @@ class CommandTest {
 
     @Test
     @DisplayName("Should update a 'Person' element in place")
-    void testUpdateElement() {
+    void updatesPersonInPlace() {
         invoker.addCommand(new CreatePersonCommand(receiver, "Saul", 62));
         invoker.addCommand(new CreatePersonCommand(receiver, "Peter", 43));
         invoker.addCommand(new UpdatePersonCommand(receiver, new Person(1L, "Paul", 34)));
@@ -61,7 +61,7 @@ class CommandTest {
 
     @Test
     @DisplayName("Should throw on update of an unknown Id")
-    void testUpdateOfUnknownIdFails() {
+    void updateOfUnknownIdFails() {
         invoker.addCommand(new UpdatePersonCommand(receiver, new Person(1L, "Paul", 34)));
 
         assertThrows(NoSuchElementException.class, invoker::runCommands);
@@ -69,7 +69,7 @@ class CommandTest {
 
     @Test
     @DisplayName("Should throw because Id missing on update")
-    void testUpdateWithoutIdFails() {
+    void updateWithoutIdFails() {
         invoker.addCommand(new UpdatePersonCommand(receiver, new Person(null, "Paul", 34)));
 
         assertThrows(IllegalArgumentException.class, invoker::runCommands);
@@ -77,7 +77,7 @@ class CommandTest {
 
     @Test
     @DisplayName("Should give a new unique Id after update and delete")
-    void testIdsStayUniqueAfterUpdateAndDelete() {
+    void idsStayUniqueAfterUpdateAndDelete() {
         invoker.addCommand(new CreatePersonCommand(receiver, "John", 62));
         invoker.addCommand(new CreatePersonCommand(receiver, "Peter", 43));
         invoker.addCommand(new UpdatePersonCommand(receiver, new Person(1L, "Paul", 34)));
@@ -92,7 +92,7 @@ class CommandTest {
 
     @Test
     @DisplayName("Should delete a 'Person' element")
-    void testDeleteElement() {
+    void deletesPerson() {
         invoker.addCommand(new CreatePersonCommand(receiver, "Peter", 62));
         invoker.addCommand(new DeletePersonCommand(receiver, 1L));
         invoker.runCommands();
@@ -102,7 +102,7 @@ class CommandTest {
 
     @Test
     @DisplayName("Should throw on delete of an unknown Id")
-    void testDeleteOfUnknownIdFails() {
+    void deleteOfUnknownIdFails() {
         invoker.addCommand(new DeletePersonCommand(receiver, 1L));
 
         assertThrows(NoSuchElementException.class, invoker::runCommands);
@@ -110,7 +110,7 @@ class CommandTest {
 
     @Test
     @DisplayName("Should undo the last commands step by step")
-    void testUndoLastCommands() {
+    void undoesLastCommands() {
         invoker.addCommand(new CreatePersonCommand(receiver, "John", 62));
         invoker.addCommand(new UpdatePersonCommand(receiver, new Person(1L, "Paul", 34)));
         invoker.addCommand(new DeletePersonCommand(receiver, 1L));
@@ -129,7 +129,7 @@ class CommandTest {
 
     @Test
     @DisplayName("Should run each command only once")
-    void testCommandsRunOnlyOnce() {
+    void commandsRunOnlyOnce() {
         invoker.addCommand(new CreatePersonCommand(receiver, "John", 62));
         invoker.runCommands();
         invoker.runCommands();

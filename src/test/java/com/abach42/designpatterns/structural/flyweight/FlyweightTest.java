@@ -4,12 +4,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-public class FlyweightTest {
+class FlyweightTest {
 
     @Test
-    void testSharedFlyweights() {
+    @DisplayName("the factory hands out one shared flyweight per intrinsic state")
+    void sharedFlyweights() {
         FlyweightFactory factory = new FlyweightFactory();
 
         Flyweight sharedA1 = factory.getFlyweight("A");
@@ -27,7 +29,8 @@ public class FlyweightTest {
     }
 
     @Test
-    void testUnsharedFlyweight() {
+    @DisplayName("an unshared flyweight keeps the same interface")
+    void unsharedFlyweight() {
         Flyweight unshared = new UnsharedConcreteFlyweight("CustomState");
 
         String result = unshared.operation("external context");
