@@ -143,12 +143,12 @@ public abstract class Creator {
 ```java
 AbstractFactory firstFactory = new ConcreteFactory1();
 String resultA = firstFactory.createProductA().toString(); //"Name:ProductA1"
-String resultB = firstFactory.createProductB().toString(); //"Id:ProductB1"
+String resultB = firstFactory.createProductB().toString(); //"Name:ProductB1"
 ```
 ```java
 AbstractFactory secondFactory = new ConcreteFactory2();
 String resultA = secondFactory.createProductA().toString(); //"Name:ProductA2"
-String resultB = secondFactory.createProductB().toString(); //"Id:ProductB2"
+String resultB = secondFactory.createProductB().toString(); //"Name:ProductB2"
 ```
 
 ### Builder Pattern in Java

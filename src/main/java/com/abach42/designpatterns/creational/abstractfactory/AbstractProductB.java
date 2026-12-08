@@ -2,18 +2,18 @@ package com.abach42.designpatterns.creational.abstractfactory;
 
 public abstract class AbstractProductB {
 
-    private final String id;
+    private final String name;
 
-    protected AbstractProductB(String id) {
-        this.id = id;
+    protected AbstractProductB(String name) {
+        this.name = name;
     }
 
-    public String getId() {
-        return id;
+    public String getName() {
+        return name;
     }
 
     @Override
     public String toString() {
-        return "Id:" + id;
+        return "Name:" + name;
     }
 }

@@ -15,12 +15,12 @@ class AbstractFactoryTest {
     @Test
     @DisplayName("first factory creates the first family")
     void firstFactoryCreatesFirstFamily() {
-        assertEquals("Name:ProductA1 Id:ProductB1", createFamily(new ConcreteFactory1()));
+        assertEquals("Name:ProductA1 Name:ProductB1", createFamily(new ConcreteFactory1()));
     }
 
     @Test
     @DisplayName("second factory creates the second family")
     void secondFactoryCreatesSecondFamily() {
-        assertEquals("Name:ProductA2 Id:ProductB2", createFamily(new ConcreteFactory2()));
+        assertEquals("Name:ProductA2 Name:ProductB2", createFamily(new ConcreteFactory2()));
     }
 }
