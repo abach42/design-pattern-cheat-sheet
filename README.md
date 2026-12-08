@@ -254,17 +254,17 @@ Implementor defines the interface for implementation classes. Concrete Implement
 The renderer decides what `draw()` returns, so no cast is needed:
 
 ```java
-Circle<Shape> circle = new Circle<>(new Renderer2D(), 5.0, new Point2D.Double(10, 10));
+CircleShape<Shape> circle = new CircleShape<>(new Renderer2D(), 5.0, new Point2D.Double(10, 10));
 Shape result = circle.draw(); // Ellipse2D
 ```
 
 ```java
-Circle<Shape3D> circle = new Circle<>(new Renderer3D(), 5.0, new Point2D.Double(10, 10));
+CircleShape<Shape3D> circle = new CircleShape<>(new Renderer3D(), 5.0, new Point2D.Double(10, 10));
 Shape3D result = circle.draw(); // Circle3D
 ```
 
 ```java
-Rectangle<Shape3D> rectangle = new Rectangle<>(new Renderer3D(), 10.0, 5.0, new Point2D.Double(0, 0));
+RectangleShape<Shape3D> rectangle = new RectangleShape<>(new Renderer3D(), 10.0, 5.0, new Point2D.Double(0, 0));
 Shape3D result = rectangle.draw(); // Rectangle3D
 ```
 
@@ -282,8 +282,8 @@ Shape3D result = rectangle.draw(); // Rectangle3D
 #### Composite client code example
 
 ```java
-File file1 = new File("file1.txt", 120);
-File file2 = new File("file2.txt", 200);
+FileLeaf file1 = new FileLeaf("file1.txt", 120);
+FileLeaf file2 = new FileLeaf("file2.txt", 200);
 
 Folder folder1 = new Folder("Folder1");
 Folder folder2 = new Folder("Folder2");

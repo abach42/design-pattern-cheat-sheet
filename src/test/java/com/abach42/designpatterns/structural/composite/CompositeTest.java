@@ -13,12 +13,12 @@ class CompositeTest {
     @BeforeEach
     void setUp() {
         Folder documents = new Folder("documents");
-        documents.addComponent(new File("file1.txt", 120));
-        documents.addComponent(new File("file2.txt", 200));
+        documents.addComponent(new FileLeaf("file1.txt", 120));
+        documents.addComponent(new FileLeaf("file2.txt", 200));
 
         root = new Folder("root");
         root.addComponent(documents);
-        root.addComponent(new File("file3.txt", 50));
+        root.addComponent(new FileLeaf("file3.txt", 50));
     }
 
     @Test

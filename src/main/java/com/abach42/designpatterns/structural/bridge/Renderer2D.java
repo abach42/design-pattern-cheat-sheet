@@ -1,11 +1,12 @@
 package com.abach42.designpatterns.structural.bridge;
 
+import java.awt.Shape;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 
 // "Concrete Implementor"
-public class Renderer2D implements Renderer<java.awt.Shape> {
+public class Renderer2D implements Renderer<Shape> {
 
     @Override
     public Ellipse2D renderCircle(double radius, Point2D center) {

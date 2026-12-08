@@ -1,12 +1,12 @@
 package com.abach42.designpatterns.structural.composite;
 
 // "Leaf"
-public class File implements FileSystemComponent {
+public class FileLeaf implements FileSystemComponent {
 
     private final String name;
     private final int sizeKb;
 
-    public File(String name, int sizeKb) {
+    public FileLeaf(String name, int sizeKb) {
         this.name = name;
         this.sizeKb = sizeKb;
     }
