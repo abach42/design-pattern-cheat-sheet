@@ -2,14 +2,14 @@ package com.abach42.designpatterns.structural.flyweight;
 
 public class UnsharedConcreteFlyweight implements Flyweight {
 
-    private final String allState;
+    private final String unsharedState;
 
-    public UnsharedConcreteFlyweight(String allState) {
-        this.allState = allState;
+    public UnsharedConcreteFlyweight(String unsharedState) {
+        this.unsharedState = unsharedState;
     }
 
     @Override
     public String operation(String extrinsicState) {
-        return "Unshared: " + allState + ", Extrinsic: " + extrinsicState;
+        return "Unshared: " + unsharedState + ", Extrinsic: " + extrinsicState;
     }
 }
