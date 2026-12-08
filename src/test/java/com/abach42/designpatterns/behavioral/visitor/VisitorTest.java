@@ -1,41 +1,40 @@
 package com.abach42.designpatterns.behavioral.visitor;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-public class VisitorTest {
+class VisitorTest {
 
-    ObjectStructure zoo;
+    private ObjectStructure zoo;
 
     @BeforeEach
-    public void setUp() {
+    void setUp() {
         zoo = new ObjectStructure();
-        zoo.addAnimal(new LionElement());
-        zoo.addAnimal(new ElephantElement());
+        zoo.addAnimal(new LionElement("Leo", 190));
+        zoo.addAnimal(new LionElement("Kira", 260));
+        zoo.addAnimal(new ElephantElement("Tembo", 5000));
     }
 
     @Test
-    @DisplayName("Should set isFedUp status to true on all animal element")
-    public void testFeedAnimals() {
-        Visitor feedingVisitor = new FeedingVisitor();
-        zoo.visitAnimals(feedingVisitor);
+    @DisplayName("feeding visitor adds up the food per species")
+    void feedingVisitorAddsUpFood() {
+        FeedingVisitor feeding = new FeedingVisitor();
+        zoo.visitAnimals(feeding);
 
-        for (Element animal : zoo.getAnimals()) {
-            assertTrue(animal.isFedUp());
-        }
+        assertEquals(16, feeding.meatKg());
+        assertEquals(100, feeding.hayKg());
     }
 
     @Test
-    @DisplayName("Should set isHealthChecked status to true on all animal element")
-    public void testCareAnimals() {
-        Visitor veterinarianVisitor = new VeterinarianVisitor();
-        zoo.visitAnimals(veterinarianVisitor);
+    @DisplayName("veterinarian visitor checks the weight per species")
+    void veterinarianVisitorChecksWeight() {
+        VeterinarianVisitor veterinarian = new VeterinarianVisitor();
+        zoo.visitAnimals(veterinarian);
 
-        for (Element animal : zoo.getAnimals()) {
-            assertTrue(animal.isHealthChecked());
-        }
+        assertEquals(List.of("Kira is too heavy for a lion"), veterinarian.findings());
     }
 }

@@ -753,18 +753,23 @@ The Visitor pattern is often used when you want to perform operations on various
 
 #### Visitor client code example
 
-The visitor methods in this example are overloaded for the different element types.
-Naming each visit method after its element is possible, too.
+The elements only hold data; each operation lives in its own visitor. A new operation means a new visitor, the elements stay untouched.
+The visitor methods in this example are overloaded for the different element types. Naming each visit method after its element is possible, too.
 
 ```java
 ObjectStructure zoo = new ObjectStructure();
-zoo.addAnimal(new LionElement());
-zoo.addAnimal(new ElephantElement());
+zoo.addAnimal(new LionElement("Leo", 190));
+zoo.addAnimal(new LionElement("Kira", 260));
+zoo.addAnimal(new ElephantElement("Tembo", 5000));
 
-Visitor feedingVisitor = new FeedingVisitor();
-Visitor VeterinarianVisitor = new VeterinarianVisitor();
-zoo.visitAnimals(feedingVisitor);
-zoo.visitAnimals(VeterinarianVisitor);
+FeedingVisitor feeding = new FeedingVisitor();
+zoo.visitAnimals(feeding);
+feeding.meatKg();           // 16
+feeding.hayKg();            // 100
+
+VeterinarianVisitor veterinarian = new VeterinarianVisitor();
+zoo.visitAnimals(veterinarian);
+veterinarian.findings();    // ["Kira is too heavy for a lion"]
 ```
 
 You could use the functional interface `Consumer` instead of defining `accept` on your own:
@@ -773,11 +778,10 @@ You could use the functional interface `Consumer` instead of defining `accept` o
 + import java.util.function.Consumer;
 
 - public interface Element {
+-     void accept(Visitor visitor);
+- }
 + public interface Element extends Consumer<Visitor> {
--   void accept(Visitor visitor);
--
-    boolean isFedUp();
-    boolean isHealthChecked();
++ }
 ```
 
 The loop in `ObjectStructure` would do the same job:

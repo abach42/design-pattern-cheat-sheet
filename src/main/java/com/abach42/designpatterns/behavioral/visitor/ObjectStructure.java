@@ -7,15 +7,11 @@ public class ObjectStructure {
 
     private final List<Element> animals = new ArrayList<>();
 
-    public void addAnimal(Element element) {
-        animals.add(element);
+    public void addAnimal(Element animal) {
+        animals.add(animal);
     }
 
     public void visitAnimals(Visitor visitor) {
-        animals.forEach(element -> element.accept(visitor));
-    }
-
-    public List<Element> getAnimals() {
-        return animals;
+        animals.forEach(animal -> animal.accept(visitor));
     }
 }
