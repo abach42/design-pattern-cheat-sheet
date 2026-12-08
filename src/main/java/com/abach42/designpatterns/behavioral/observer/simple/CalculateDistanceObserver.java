@@ -8,7 +8,7 @@ public class CalculateDistanceObserver extends AbstractObserver {
 
     @Override
     public void update() {
-        RouteEntity entity = this.subject.getStateEntity();
-        entity.setDistance(entity.calculateDistance());
+        RouteEntity route = subject.getRouteEntity();
+        route.setDistance(route.calculateDistance());
     }
 }

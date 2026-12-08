@@ -5,25 +5,20 @@ import java.beans.PropertyChangeSupport;
 
 public class ConcreteRoutingSubject implements Subject {
 
-    private RouteEntity routeEntity;
-    private final PropertyChangeSupport propertyChangeSupport;
+    private final PropertyChangeSupport propertyChangeSupport = new PropertyChangeSupport(this);
+    private RouteEntity route;
 
-    public ConcreteRoutingSubject() {
-        propertyChangeSupport = new PropertyChangeSupport(this);
-    }
-
+    // PropertyChangeSupport notifies only if the new route differs from the old one
     @Override
-    public void setRouteEntity(RouteEntity routeEntity) {
-        RouteEntity oldValue = this.routeEntity;
-        this.routeEntity = routeEntity;
-        String subjectName = this.getClass().getName();
-
-        propertyChangeSupport.firePropertyChange(subjectName, oldValue, routeEntity);
+    public void setRouteEntity(RouteEntity route) {
+        RouteEntity oldRoute = this.route;
+        this.route = route;
+        propertyChangeSupport.firePropertyChange(ROUTE_ENTITY, oldRoute, route);
     }
 
     @Override
     public RouteEntity getRouteEntity() {
-        return this.routeEntity;
+        return route;
     }
 
     @Override

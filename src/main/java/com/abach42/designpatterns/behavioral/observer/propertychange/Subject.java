@@ -4,7 +4,9 @@ import java.beans.PropertyChangeListener;
 
 public interface Subject {
 
-    void setRouteEntity(RouteEntity routeEntity);
+    String ROUTE_ENTITY = "routeEntity";
+
+    void setRouteEntity(RouteEntity route);
 
     RouteEntity getRouteEntity();
 

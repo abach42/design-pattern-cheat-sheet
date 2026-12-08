@@ -1,15 +1,14 @@
 package com.abach42.designpatterns.behavioral.observer.simple;
 
 import java.awt.Point;
-import java.util.Objects;
 
 public class RouteEntity {
 
-    private String name;
-    private Point location;
-    private Point destination;
-    private double distance = 0.0;
-    private float duration = 0.0F;
+    private final String name;
+    private final Point location;
+    private final Point destination;
+    private double distance;
+    private float duration;
 
     public RouteEntity(String name, Point location, Point destination) {
         this.name = name;
@@ -21,24 +20,9 @@ public class RouteEntity {
         return name;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public Point getLocation() {
-        return location;
-    }
-
-    public void setLocation(Point location) {
-        this.location = location;
-    }
-
-    public Point getDestination() {
-        return destination;
-    }
-
-    public void setDestination(Point destination) {
-        this.destination = destination;
+    // derived from location and destination only, so observers do not depend on each other
+    public double calculateDistance() {
+        return location.distance(destination);
     }
 
     public double getDistance() {
@@ -49,23 +33,11 @@ public class RouteEntity {
         this.distance = distance;
     }
 
-    // derived from location and destination only, so observers do not depend on each other
-    public double calculateDistance() {
-        int deltaX = destination.x - location.x;
-        int deltaY = destination.y - location.y;
-        return Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-    }
-
     public float getDuration() {
         return duration;
     }
 
     public void setDuration(float duration) {
         this.duration = duration;
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(this.location, this.destination);
     }
 }

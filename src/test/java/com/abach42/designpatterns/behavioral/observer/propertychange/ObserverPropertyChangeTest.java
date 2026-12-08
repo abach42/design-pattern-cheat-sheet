@@ -6,16 +6,17 @@ import java.awt.Point;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-public class ObserverPropertyChangeTest {
+class ObserverPropertyChangeTest {
+
+    private final RouteEntity route = new RouteEntity("way home", new Point(0, 0), new Point(20, 20));
 
     @Test
-    @DisplayName("Observers listen and change routing information, distance and duration")
-    public void testObserversListenAndChangeRoutingInformation() {
-        ConcreteRoutingSubject subject = new ConcreteRoutingSubject();
-        AbstractObserver.createAndAttach(new CalculateDistanceObserver(subject));
-        AbstractObserver.createAndAttach(new CalculateDurationObserver(subject));
+    @DisplayName("attached observers react to a new route")
+    void attachedObserversReact() {
+        Subject subject = new ConcreteRoutingSubject();
+        subject.attachObserver(new CalculateDistanceObserver());
+        subject.attachObserver(new CalculateDurationObserver());
 
-        RouteEntity route = new RouteEntity("way home", new Point(0, 0), new Point(20, 20));
         subject.setRouteEntity(route);
 
         assertEquals(28.284271, route.getDistance(), 0.000001);
@@ -23,13 +24,12 @@ public class ObserverPropertyChangeTest {
     }
 
     @Test
-    @DisplayName("Result does not depend on the order observers are attached in")
-    public void testObserverOrderDoesNotMatter() {
-        ConcreteRoutingSubject subject = new ConcreteRoutingSubject();
-        AbstractObserver.createAndAttach(new CalculateDurationObserver(subject));
-        AbstractObserver.createAndAttach(new CalculateDistanceObserver(subject));
+    @DisplayName("the order of the observers does not matter")
+    void observerOrderDoesNotMatter() {
+        Subject subject = new ConcreteRoutingSubject();
+        subject.attachObserver(new CalculateDurationObserver());
+        subject.attachObserver(new CalculateDistanceObserver());
 
-        RouteEntity route = new RouteEntity("way home", new Point(0, 0), new Point(20, 20));
         subject.setRouteEntity(route);
 
         assertEquals(28.284271, route.getDistance(), 0.000001);
@@ -37,14 +37,14 @@ public class ObserverPropertyChangeTest {
     }
 
     @Test
-    @DisplayName("Observers listen and change distance but not duration")
-    public void testObserverListenAndChangePartly() {
-        ConcreteRoutingSubject subject = new ConcreteRoutingSubject();
-        AbstractObserver.createAndAttach(new CalculateDistanceObserver(subject));
-        CalculateDurationObserver durationObserver = new CalculateDurationObserver(subject);
+    @DisplayName("a detached observer no longer reacts")
+    void detachedObserverDoesNotReact() {
+        Subject subject = new ConcreteRoutingSubject();
+        AbstractObserver durationObserver = new CalculateDurationObserver();
+        subject.attachObserver(new CalculateDistanceObserver());
+        subject.attachObserver(durationObserver);
         subject.detachObserver(durationObserver);
 
-        RouteEntity route = new RouteEntity("way home", new Point(0, 0), new Point(20, 20));
         subject.setRouteEntity(route);
 
         assertEquals(28.284271, route.getDistance(), 0.000001);

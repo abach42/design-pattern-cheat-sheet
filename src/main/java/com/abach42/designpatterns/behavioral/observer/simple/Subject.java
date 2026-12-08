@@ -8,7 +8,7 @@ public interface Subject {
 
     void notifyObservers();
 
-    void setStateEntity(RouteEntity entity);
+    void setRouteEntity(RouteEntity route);
 
-    RouteEntity getStateEntity();
+    RouteEntity getRouteEntity();
 }

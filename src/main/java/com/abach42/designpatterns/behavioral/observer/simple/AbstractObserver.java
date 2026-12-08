@@ -2,10 +2,9 @@ package com.abach42.designpatterns.behavioral.observer.simple;
 
 public abstract class AbstractObserver {
 
-    protected Subject subject;
+    protected final Subject subject;
 
-    public AbstractObserver(Subject subject) {
-        subject.attachObserver(this);
+    protected AbstractObserver(Subject subject) {
         this.subject = subject;
     }
 

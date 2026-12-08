@@ -666,28 +666,30 @@ originator.restoreSnapshot(caretaker.undo());  // "foo"
 #### Observer client code example
 
 ```java
+Subject subject = new ConcreteRoutingSubject();
+subject.attachObserver(new CalculateDistanceObserver(subject));
+subject.attachObserver(new CalculateDurationObserver(subject));
 
-ConcreteRoutingSubject subject = new ConcreteRoutingSubject();
-AbstractObserver.createAndAttach(new CalculateDistanceObserver(subject));
-AbstractObserver.createAndAttach(new CalculateDurationObserver(subject));
-        
-RouteEntity route = new RouteEntity("way home", new Point(0,0), new Point(20,20));
-//subject.detachObserver(/*some concrete observer*/);
-subject.setStateEntity(route);
+RouteEntity route = new RouteEntity("way home", new Point(0, 0), new Point(20, 20));
+subject.setRouteEntity(route);
 
-System.out.println(
-    "You would have " 
-    + new DecimalFormat("#0.00").format(route.getDuration()) 
-    + " h to travel"
-);
-
+route.getDistance(); // 28.28
+route.getDuration(); // 5.66
 ```
 
 #### Variant: Observer with java.beans.PropertyChangeListener
 
 This example uses the PropertyChangeListener API of the `java.beans` module. It delegates notification and the check for state changes to the module. PropertyChangeSupport also handles the registration of listeners.
 
-The client code is the same as above – the interface did not change.
+The client code is almost the same as above. The observers get the new route with the event, so they don't need the subject:
+
+```java
+Subject subject = new ConcreteRoutingSubject();
+subject.attachObserver(new CalculateDistanceObserver());
+subject.attachObserver(new CalculateDurationObserver());
+
+subject.setRouteEntity(route);
+```
 
 :bulb: [Observer with PropertyChangeListener Java source code](src/main/java/com/abach42/designpatterns/behavioral/observer/propertychange/)
 

@@ -6,8 +6,7 @@ import java.util.List;
 public class ConcreteRoutingSubject implements Subject {
 
     private final List<AbstractObserver> observers = new ArrayList<>();
-    private RouteEntity entity;
-    private int entityHashCode = 0;
+    private RouteEntity route;
 
     @Override
     public void attachObserver(AbstractObserver observer) {
@@ -21,19 +20,17 @@ public class ConcreteRoutingSubject implements Subject {
 
     @Override
     public void notifyObservers() {
-        observers.forEach(observer -> observer.update());
+        observers.forEach(AbstractObserver::update);
     }
 
-    public void setStateEntity(RouteEntity entity) {
-        this.entity = entity;
-
-        if (entityHashCode != entity.hashCode()) {
-            notifyObservers();
-            entityHashCode = entity.hashCode();
-        }
+    @Override
+    public void setRouteEntity(RouteEntity route) {
+        this.route = route;
+        notifyObservers();
     }
 
-    public RouteEntity getStateEntity() {
-        return entity;
+    @Override
+    public RouteEntity getRouteEntity() {
+        return route;
     }
 }
