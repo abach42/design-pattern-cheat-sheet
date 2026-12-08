@@ -2,40 +2,25 @@ package com.abach42.designpatterns.creational.abstractfactory;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.util.stream.Stream;
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.api.Test;
 
-public class AbstractFactoryTest {
+class AbstractFactoryTest {
 
-    @ParameterizedTest(name = "{0}")
-    @DisplayName("Should return the correct string")
-    @MethodSource("abstractFactoryProvider")
-    public void testAbstractFactoryReturnsProductString(String expectedResult,
-            String actualResult) {
-        assertEquals(expectedResult, actualResult);
+    // client code: only knows the abstract factory, gets a matching family
+    private static String createFamily(AbstractFactory factory) {
+        return factory.createProductA() + " " + factory.createProductB();
     }
 
-    private static Stream<Arguments> abstractFactoryProvider() {
-        return Stream.of(
-                Arguments.of(
-                        "Name:ProductA1",
-                        new ConcreteFactory1().createProductA().toString()
-                ),
-                Arguments.of(
-                        "Name:ProductA2",
-                        new ConcreteFactory2().createProductA().toString()
-                ),
-                Arguments.of(
-                        "Id:ProductB1",
-                        new ConcreteFactory1().createProductB().toString()
-                ),
-                Arguments.of(
-                        "Id:ProductB2",
-                        new ConcreteFactory2().createProductB().toString()
-                )
-        );
+    @Test
+    @DisplayName("first factory creates the first family")
+    void firstFactoryCreatesFirstFamily() {
+        assertEquals("Name:ProductA1 Id:ProductB1", createFamily(new ConcreteFactory1()));
+    }
+
+    @Test
+    @DisplayName("second factory creates the second family")
+    void secondFactoryCreatesSecondFamily() {
+        assertEquals("Name:ProductA2 Id:ProductB2", createFamily(new ConcreteFactory2()));
     }
 }
