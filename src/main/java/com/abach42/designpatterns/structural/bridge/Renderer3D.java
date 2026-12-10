@@ -11,11 +11,15 @@ public class Renderer3D implements Renderer<Shape3D> {
 
     @Override
     public Circle3D renderCircle(double radius, Point2D center) {
-        return new Circle3D(new Point3D(center.getX(), center.getY(), 0), radius);
+        double x = center.getX();
+        double y = center.getY();
+        return new Circle3D(new Point3D(x, y, 0), radius);
     }
 
     @Override
     public Rectangle3D renderRectangle(double width, double height, Point2D topLeft) {
-        return new Rectangle3D(new Point3D(topLeft.getX(), topLeft.getY(), 0), width, height);
+        double x = topLeft.getX();
+        double y = topLeft.getY();
+        return new Rectangle3D(new Point3D(x, y, 0), width, height);
     }
 }
