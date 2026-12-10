@@ -1,5 +1,6 @@
 package com.abach42.designpatterns.behavioral.command;
 
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -26,8 +27,9 @@ public class PersonReceiver {
     }
 
     public void updatePerson(Person person) {
-        requireExisting(person.id());
-        persons.put(person.id(), person);
+        long id = person.id();
+        requireExisting(id);
+        persons.put(id, person);
     }
 
     public void deletePerson(long id) {
@@ -37,11 +39,13 @@ public class PersonReceiver {
 
     // puts a deleted person back with its old id
     public void restorePerson(Person person) {
-        persons.put(person.id(), person);
+        long id = person.id();
+        persons.put(id, person);
     }
 
     public List<Person> getPersons() {
-        return List.copyOf(persons.values());
+        Collection<Person> values = persons.values();
+        return List.copyOf(values);
     }
 
     private void requireExisting(long id) {

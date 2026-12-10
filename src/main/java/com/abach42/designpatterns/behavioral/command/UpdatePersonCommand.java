@@ -13,7 +13,8 @@ public class UpdatePersonCommand implements Command {
 
     @Override
     public void execute() {
-        previous = receiver.getPerson(person.id());
+        long id = person.id();
+        previous = receiver.getPerson(id);
         receiver.updatePerson(person);
     }
 

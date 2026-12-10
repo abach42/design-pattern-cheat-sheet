@@ -18,7 +18,8 @@ public class PersonInvoker {
         while (!commands.isEmpty()) {
             Command command = commands.peek();
             command.execute();
-            history.push(commands.poll());
+            commands.poll();
+            history.push(command);
         }
     }
 

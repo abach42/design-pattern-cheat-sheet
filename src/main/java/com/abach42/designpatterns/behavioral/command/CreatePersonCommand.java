@@ -20,6 +20,7 @@ public class CreatePersonCommand implements Command {
 
     @Override
     public void undo() {
-        receiver.deletePerson(created.id());
+        long id = created.id();
+        receiver.deletePerson(id);
     }
 }
