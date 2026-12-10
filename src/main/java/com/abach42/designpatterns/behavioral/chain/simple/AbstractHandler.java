@@ -18,8 +18,9 @@ public abstract class AbstractHandler {
     public abstract void handle();
 
     protected void handleNext() {
-        if (next != null) {
-            next.handle();
+        if (next == null) {
+            return;
         }
+        next.handle();
     }
 }

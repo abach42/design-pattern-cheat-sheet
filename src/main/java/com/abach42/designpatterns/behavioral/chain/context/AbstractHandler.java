@@ -20,7 +20,8 @@ public abstract class AbstractHandler {
 
     protected String handleNext(Member member) {
         if (next == null) {
-            throw new IllegalStateException("no handler for " + member.name());
+            String name = member.name();
+            throw new IllegalStateException("no handler for " + name);
         }
 
         return next.handle(member);

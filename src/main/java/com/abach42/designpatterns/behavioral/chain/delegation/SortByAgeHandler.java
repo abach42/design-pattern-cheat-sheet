@@ -7,8 +7,9 @@ public class SortByAgeHandler implements Handler {
 
     @Override
     public List<Member> handle(List<Member> members) {
+        Comparator<Member> byAge = Comparator.comparingInt(Member::age);
         return members.stream()
-                .sorted(Comparator.comparingInt(Member::age))
+                .sorted(byAge)
                 .toList();
     }
 }
