@@ -8,9 +8,12 @@ public abstract class AbstractObserver implements PropertyChangeListener {
 
     @Override
     public void propertyChange(PropertyChangeEvent event) {
-        if (Subject.ROUTE_ENTITY.equals(event.getPropertyName())) {
-            onChange((RouteEntity) event.getNewValue());
+        String propertyName = event.getPropertyName();
+        if (!Subject.ROUTE_ENTITY.equals(propertyName)) {
+            return;
         }
+        RouteEntity route = (RouteEntity) event.getNewValue();
+        onChange(route);
     }
 
     protected abstract void onChange(RouteEntity route);
