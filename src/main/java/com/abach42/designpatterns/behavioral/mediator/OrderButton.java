@@ -9,9 +9,10 @@ public class OrderButton extends Colleague {
     }
 
     public void click() {
-        if (enabled) {
-            changed();
+        if (!enabled) {
+            return;
         }
+        changed();
     }
 
     public boolean isEnabled() {

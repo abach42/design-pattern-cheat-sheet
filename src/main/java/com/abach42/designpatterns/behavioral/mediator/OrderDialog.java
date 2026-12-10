@@ -17,10 +17,13 @@ public class OrderDialog implements Mediator {
             boolean accepted = termsCheckbox.isChecked();
             orderButton.setEnabled(accepted);
             statusLabel.setText(accepted ? "ready to order" : "accept the terms first");
-        } else if (sender == orderButton) {
-            orderButton.setEnabled(false);
-            statusLabel.setText("order placed");
+            return;
         }
+        if (sender != orderButton) {
+            return;
+        }
+        orderButton.setEnabled(false);
+        statusLabel.setText("order placed");
     }
 
     public TermsCheckbox termsCheckbox() {
