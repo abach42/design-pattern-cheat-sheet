@@ -12,16 +12,20 @@ public class VeterinarianVisitor implements Visitor {
 
     @Override
     public void visit(LionElement lion) {
-        if (lion.weightKg() > MAX_LION_WEIGHT_KG) {
-            findings.add(lion.name() + " is too heavy for a lion");
+        if (lion.weightKg() <= MAX_LION_WEIGHT_KG) {
+            return;
         }
+        String name = lion.name();
+        findings.add(name + " is too heavy for a lion");
     }
 
     @Override
     public void visit(ElephantElement elephant) {
-        if (elephant.weightKg() > MAX_ELEPHANT_WEIGHT_KG) {
-            findings.add(elephant.name() + " is too heavy for an elephant");
+        if (elephant.weightKg() <= MAX_ELEPHANT_WEIGHT_KG) {
+            return;
         }
+        String name = elephant.name();
+        findings.add(name + " is too heavy for an elephant");
     }
 
     public List<String> findings() {
