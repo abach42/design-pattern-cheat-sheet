@@ -15,9 +15,12 @@ public class ApiAdapter implements Target {
 
     @Override
     public Person fetchPerson() {
-        try (JsonReader reader = Json.createReader(new StringReader(apiAdaptee.fetchJson()))) {
+        String body = apiAdaptee.fetchJson();
+        try (JsonReader reader = Json.createReader(new StringReader(body))) {
             JsonObject json = reader.readObject();
-            return new Person(json.getInt("id"), json.getString("name"));
+            int id = json.getInt("id");
+            String name = json.getString("name");
+            return new Person(id, name);
         }
     }
 }

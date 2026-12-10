@@ -15,6 +15,9 @@ public class StreamAdapter implements Target {
                 .orElseThrow();
 
         String[] columns = line.split(",", 2);
-        return new Person(Integer.parseInt(columns[0].trim()), columns[1].trim());
+        String idColumn = columns[0].trim();
+        int id = Integer.parseInt(idColumn);
+        String name = columns[1].trim();
+        return new Person(id, name);
     }
 }
