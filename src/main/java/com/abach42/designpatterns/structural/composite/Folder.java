@@ -33,7 +33,11 @@ public class Folder implements FileSystemComponent {
     @Override
     public String showDetails(String indent) {
         StringBuilder details = new StringBuilder(indent + "Folder: " + name + "\n");
-        components.forEach(component -> details.append(component.showDetails(indent + INDENT)));
+        String childIndent = indent + INDENT;
+        for (FileSystemComponent component : components) {
+            String childDetails = component.showDetails(childIndent);
+            details.append(childDetails);
+        }
         return details.toString();
     }
 }
