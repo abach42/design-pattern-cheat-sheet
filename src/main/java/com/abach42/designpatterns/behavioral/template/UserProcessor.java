@@ -13,8 +13,9 @@ public class UserProcessor extends DataProcessor<UserData> {
 
     @Override
     protected List<UserData> process(List<UserData> dataList) {
+        Comparator<UserData> byName = Comparator.comparing(UserData::name);
         return dataList.stream()
-                .sorted(Comparator.comparing(UserData::name))
+                .sorted(byName)
                 .toList();
     }
 }
