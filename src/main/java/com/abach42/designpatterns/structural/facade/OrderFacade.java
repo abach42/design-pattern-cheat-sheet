@@ -6,6 +6,8 @@ import java.util.Map;
 // one simple entry point; the client does not know the order of the subsystem calls
 public class OrderFacade {
 
+    private static final Map<String, Integer> DEFAULT_STOCK = Map.of("Laptop", 5);
+
     private final PaymentProcessor paymentProcessor;
     private final InventoryManager inventoryManager;
     private final ShippingService shippingService;
@@ -18,7 +20,7 @@ public class OrderFacade {
     }
 
     public OrderFacade() {
-        this(new PaymentProcessor(), new InventoryManager(Map.of("Laptop", 5)), new ShippingService());
+        this(new PaymentProcessor(), new InventoryManager(DEFAULT_STOCK), new ShippingService());
     }
 
     public String placeOrder(String product, int quantity, BigDecimal amount) {
